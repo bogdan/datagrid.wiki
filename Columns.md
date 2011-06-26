@@ -37,7 +37,7 @@ In order to create grid that display all users:
 
 ```
 
-# Column value
+## Column value
 
 Column value can be defined by passing a block to <tt>Datagrid.column</tt> method.
 If no block given column it is generated automatically by sending column name method to model.
@@ -70,7 +70,7 @@ For the most complicated columns you can also pass datagrid object itself:
   end
 ```
 
-# Ordering
+## Ordering
 
 Each column supports the following options that is used to specify SQL to sort data by the given column:
 
@@ -79,10 +79,10 @@ Default: report column name if there is database column with this name.
 * <tt>:order_desc</tt> - descending order expression from this column. Default: "#{order} desc".
 
 ``` ruby
-  column(:group_name, :order => "groups.name)
+column(:group_name, :order => "groups.name)
 
-  # Suppose that assets with null priority should be always on bottom.
-  column(:priority, :order => "priority is not null desc, priority", :order_desc => "prioritty is not null desc, priority desc")
+# Suppose that assets with null priority should be always on bottom.
+column(:priority, :order => "priority is not null desc, priority", :order_desc => "prioritty is not null desc, priority desc")
 ```
 
 In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
@@ -94,7 +94,7 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
 
-# Localization
+## Localization
 
 Column header can be specified with <tt>:header</tt> option.
 By default it is generated from column name.
