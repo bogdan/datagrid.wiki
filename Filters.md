@@ -31,11 +31,11 @@ In order to create grid that display all users with name 'John' that have more t
 Important! Take care about non-breaking the filter chain and force objects loading in filter.
 The filter block should always return a <tt>ActiveRecord::Scope</tt> rather than <tt>Array</tt>
 
-= Default filter block
+## Default filter block
 
 If no block given filter is generated automatically as simple select by filter name from scope.
 
-= Filter types
+## Filter types
 
 Filter does types conversion automatically.
 The following filter types are supported:
@@ -47,8 +47,9 @@ The following filter types are supported:
 * <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
 * <tt>:integer</tt> - converts given value to integer.
 * <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful.
+* <tt>:string</tt>
   
-= Default filter options
+## Default filter options
 
 Options that could be passed to any filter type:
 
@@ -58,7 +59,7 @@ Options that could be passed to any filter type:
 * <tt>:allow_nil</tt> - determines if filter should be called if filter value is nil. Default: false.
 * <tt>:allow_blank</tt> - determines if filter should be called if filter value is #blank?. Default: false.
 
-= Localization
+## Localization
 
 Filter label in the form can be specified with <tt>:header</tt> option.
 By default it is generated from filter name.
