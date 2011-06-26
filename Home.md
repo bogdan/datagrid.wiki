@@ -1,1 +1,4 @@
-Welcome to the datagrid wiki!
+Wiki pages:
+
+* [[Columns]]
+* [[Filters]]
