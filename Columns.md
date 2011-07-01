@@ -78,7 +78,7 @@ Default: report column name if there is database column with this name.
 * <tt>:order_desc</tt> - descending order expression from this column. Default: "#{order} desc".
 
 ``` ruby
-column(:group_name, :order => "groups.name")
+column(:group_name, :order => "groups.name") { self.group.name }
 
 column(
   :priority, 
@@ -98,7 +98,12 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
 
 ## Localization
 
-Column header can be specified with <tt>:header</tt> option.
+Column header can be specified with <tt>:header</tt> option:
+
+``` ruby
+column(:active, :header => "Activated")
+```
+
 By default it is generated from column name.
 Also you can use localization file if you have multilanguage application.
 

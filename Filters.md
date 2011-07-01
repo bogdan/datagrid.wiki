@@ -29,7 +29,7 @@ In order to create grid that display all users with name 'John' that have more t
 ```
 
 Important! Take care about non-breaking the filter chain and force objects loading in filter.
-The filter block should always return a <tt>ActiveRecord::Scope</tt> rather than <tt>Array</tt>
+The filter block should always return a <tt>ActiveRecord::Relation</tt> rather than <tt>Array</tt>
 
 ## Default filter block
 
@@ -62,6 +62,11 @@ Options that could be passed to any filter type:
 ## Localization
 
 Filter label in the form can be specified with <tt>:header</tt> option.
+
+```ruby
+filter(:created_at, :date, :header => "Creation date")
+```
+
 By default it is generated from filter name.
 Also you can use localization file if you have multilanguage application.
 
