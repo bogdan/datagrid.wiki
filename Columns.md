@@ -26,7 +26,6 @@ In order to create grid that display all users:
 
 ``` ruby
   grid = UserGrid.new
-  grid.rows 
   grid.header # => ["Group", "Name", "Disabled"]
   grid.rows   # => [
               #      ["Steve", "Spammers", true],
@@ -79,10 +78,13 @@ Default: report column name if there is database column with this name.
 * <tt>:order_desc</tt> - descending order expression from this column. Default: "#{order} desc".
 
 ``` ruby
-column(:group_name, :order => "groups.name)
+column(:group_name, :order => "groups.name")
 
-# Suppose that assets with null priority should be always on bottom.
-column(:priority, :order => "priority is not null desc, priority", :order_desc => "prioritty is not null desc, priority desc")
+column(
+  :priority, 
+  :order => "priority is not null desc, priority", 
+  :order_desc => "prioritty is not null desc, priority desc"
+) # suppose that assets with null priority will be always on bottom
 ```
 
 In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
