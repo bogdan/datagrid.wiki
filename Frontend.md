@@ -61,6 +61,8 @@ Supported options:
 
 * `:html` - hash of `<table>` tag attribute
 * `:order` - If false do not generate ordering controlls. Default: `true`.
+* `:cycle` - Used as arguments for `cycle` for each row. Default: false. Example: `:cycle => ["odd", "even"]`.
+
 
 
 This will create generic table from paginated `assets` with all defined columns and sorting controlls.
