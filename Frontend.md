@@ -3,6 +3,24 @@
 Datagrid includes helpers and form builder for easy front end generation.
 If you need to build full featured custom GUI you should create your templates manually with the help of [[Columns]] API.
 
+
+## Controller and Routing
+
+Grids in most cases are not resources and in most cases you need only one action to handle creating, display and editing report:
+
+``` ruby
+map.resources :my_reports, :only => [:index]
+``` 
+
+In this case `GET` method should be always used in a form. And controller will look damn simple:
+
+``` ruby
+class MyReportsController < ApplicationController
+  def index
+    @report = MyReport.new(params[:my_report])
+  end
+end
+```
 ## Form builder
 
 In order to create a form you can use all set of rails built-in tools:
@@ -34,7 +52,7 @@ In addition Datagrid provides you magic helper to generate input/select for corr
 The easiest way to create a report form:
 
 ``` haml
-- form_for @report do |f|
+- form_for @report, :html => {:method => :get} do |f|
   - @report.filters.each do |filter|
     %div
       = f.datagrid_label filter
@@ -43,6 +61,7 @@ The easiest way to create a report form:
 ```
 
 See also localization section of [[Filters]]
+
 
 ## Datagrid table
 
