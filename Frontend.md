@@ -10,7 +10,7 @@ Grids in most cases are not resources and in most cases you need only one action
 
 ``` ruby
 map.resources :my_reports, :only => [:index]
-``` 
+```
 
 In this case `GET` method should be always used in a form. And controller will look damn simple:
 
