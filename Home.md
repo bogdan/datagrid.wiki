@@ -1,4 +1,4 @@
-Wiki pages:
+Sections:
 
 * [Home](https://github.com/bogdan/datagrid#readme) - basic description of all features
 * [[Columns]] - explains all staff related to column definition and ordering
