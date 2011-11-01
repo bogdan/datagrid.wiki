@@ -78,7 +78,7 @@ The most common way of doing it is (require [will\_paginate](https://github.com/
 
 Supported options:
 
-* `:html` - hash of `<table>` tag attribute
+* `:html` - hash of attributes for `<table>` tag 
 * `:order` - If false do not generate ordering controlls. Default: `true`.
 * `:cycle` - Used as arguments for `cycle` for each row. Default: false. Example: `:cycle => ["odd", "even"]`.
 
