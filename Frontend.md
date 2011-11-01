@@ -89,4 +89,26 @@ This will create generic table from paginated `assets` with all defined columns 
 See also Localization section of [[Columns]]
 
 
-TODO: continue
+## Pagination
+
+### Datagrid is abstract from pagination.
+
+It has only one pagination-sensitive helper: `datagrid_table`.
+
+In order to avoid pagination dependency, do the following in your controllers:
+
+``` ruby
+@grid = MyGrid.new(params[:grid])
+# WillPaginate
+@assets = @grid.assets.paginate(:page => params[:page], :per_page => 20)
+# Kaminari
+@assets = @grid.assets.per(10).page(params[:page]).
+# OMG paginate
+@assets = @grid.assets.paginate_to_the_max
+```
+
+And then render paginated collection:
+
+``` erb
+<%= datagrid_table(@grid, @assets, options) %>
+```
