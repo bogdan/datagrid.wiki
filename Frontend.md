@@ -21,6 +21,7 @@ class MyReportsController < ApplicationController
   end
 end
 ```
+
 ## Form builder
 
 In order to create a form you can use all set of rails built-in tools:
