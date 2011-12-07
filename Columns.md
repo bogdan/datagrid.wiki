@@ -96,6 +96,16 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
 
+## URLs
+
+In order to make your column a link to some page pass `:url` option that should be a block that generates link:
+
+``` ruby
+column(:email, :url => proc {|user| "mailto:#{user.email}"})
+column(:name, :url => proc {|user| Rails.application.routes.url_helpers.user_path(user) })
+```
+
+
 ## Localization
 
 Column header can be specified with <tt>:header</tt> option:
