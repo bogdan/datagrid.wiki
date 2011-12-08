@@ -74,7 +74,7 @@ For the most complicated columns you can also pass datagrid object itself:
 Each column supports the following options that is used to specify SQL to sort data by the given column:
 
 * <tt>:order</tt> - an order SQL that should be used to sort by this column. 
-Default: report column name if there is database column with this name.
+Default: report column name if there is database column with this name. Passing `false` will disable the order for this column.
 * <tt>:order_desc</tt> - descending order expression from this column. Default: "#{order} desc".
 
 ``` ruby
@@ -85,6 +85,7 @@ column(
   :order => "priority is not null desc, priority", 
   :order_desc => "prioritty is not null desc, priority desc"
 ) # suppose that assets with null priority will be always on bottom
+column(:title, :order => false) # To disable the order.
 ```
 
 In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
