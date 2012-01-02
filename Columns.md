@@ -54,7 +54,13 @@ The block could have no arguments(<tt>instance_eval</tt> for each asset will be 
 If you don't like <tt>instance_eval</tt> you can use asset as first argument:
 
 ``` ruby
-  column(:completed { |asset| asset.completed? }
+  column(:completed) { |asset| asset.completed? }
+```
+
+You can also specify to render the block in the view context (via the :html option) :
+
+``` ruby
+  column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
 ```
 
 For the most complicated columns you can also pass datagrid object itself:
