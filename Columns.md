@@ -61,7 +61,11 @@ You can also specify to render the block in the view context (via the :html opti
 
 ``` ruby
   column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
+  # or do it in partial
+  column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
 ```
+
+Note that in this case html column won't appear in CSV export.
 
 For the most complicated columns you can also pass datagrid object itself:
 
