@@ -113,3 +113,26 @@ And then render paginated collection:
 ``` erb
 <%= datagrid_table(@grid, @assets, options) %>
 ```
+
+## Table customization
+
+If You need serious customization of datagrid `<table>` and HTML Columns doesn't help(see Column Value section in [[Columns]]), you can customize datagrid internal views by running:
+
+``` sh
+rake datagrid:copy_partials
+```
+
+This will create the following files in your rails root directory:
+
+```
+|~app/
+| `~views/
+|   `~datagrid/
+|     |-_head.html.erb
+|     |-_row.html.erb
+|     `-_table.html.erb
+```
+
+Now You are able to customize whatever You want.
+
+
