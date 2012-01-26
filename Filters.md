@@ -1,4 +1,3 @@
-
 Defines the accessible attribute that is used to filter
 scope by the specified value with specified code.
 
@@ -49,7 +48,7 @@ The following filter types are supported:
 * <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful.
 * <tt>:string</tt>
   
-## Default filter options
+## Filter options
 
 Options that could be passed to any filter type:
 
@@ -58,6 +57,18 @@ Options that could be passed to any filter type:
 * <tt>:multiple</tt> - if true multiple values can be assigned to this filter. Default: false.
 * <tt>:allow_nil</tt> - determines if filter should be called if filter value is nil. Default: false.
 * <tt>:allow_blank</tt> - determines if filter should be called if filter value is #blank?. Default: false.
+
+## Range filters
+
+In order to simplify the job - there are two helpers available `integer_range_filters` and `data_range_filters`. You can use them to define from and to filters at the same time:
+
+``` ruby
+integer_range_filters(:comments_count, {:header => "Comments greater than", :default => 0}, {:header => "Comments less then"})
+```
+
+2nd and 3rd arguments are options to pass for corresponding filter. 
+
+
 
 ## Localization
 
