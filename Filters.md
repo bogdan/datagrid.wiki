@@ -60,7 +60,7 @@ Options that could be passed to any filter type:
 
 ## Range filters
 
-In order to simplify the job - there are two helpers available `integer_range_filters` and `data_range_filters`. You can use them to define from and to filters at the same time:
+In order to simplify the job - there are two helpers available `integer_range_filters` and `date_range_filters`. You can use them to define from and to filters at the same time:
 
 ``` ruby
 integer_range_filters(:comments_count, {:header => "Comments greater than", :default => 0}, {:header => "Comments less then"})
