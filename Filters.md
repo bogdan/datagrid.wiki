@@ -28,7 +28,7 @@ In order to create grid that display all users with name 'John' that have more t
 ```
 
 Important! Take care about non-breaking the filter chain and force objects loading in filter.
-The filter block should always return a <tt>ActiveRecord::Relation</tt> rather than <tt>Array</tt>
+The filter block should always return corresponding chainable ORM object (e.g.<tt>ActiveRecord::Relation</tt>) rather than <tt>Array</tt>
 
 ## Default filter block
 
