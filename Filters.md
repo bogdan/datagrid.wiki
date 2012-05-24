@@ -30,10 +30,23 @@ In order to create grid that display all users with name 'John' that have more t
 Important! Take care about non-breaking the filter chain and force objects loading in filter.
 The filter block should always return corresponding chainable ORM object (e.g.<tt>ActiveRecord::Relation</tt>) rather than <tt>Array</tt>
 
-## Default filter block
+## Filter block
 
-If no block given filter is generated automatically as simple select by filter name from scope.
+Filter block should have at least one argument that represents a value assigned to grid object attribute, as an example above. If no block given filter is generated automatically as simple select by filter name from scope.
 
+Optionally you can pass a scope as second argument and datagrid object as third argument. (from Datagrid >= 0.6.1) 
+
+``` ruby
+# this is the default
+filter(:name, :string) # {|value| where(:name => value}
+# easy use case:
+filter(:name, :string) {|value| where("name ilike '%#{value}%'"}
+# use case without `instance_eval`
+filter(:name, :string) {|value, scope| scope.where("name ilike '%#{value}%'"}
+# very advanced use case
+filter(:predicate, :enum, :select => ["like", "ilike"]) {|value| scoped } #dummy filter
+filter(:name, :string) {|value, scope, grid| scope.where("name #{grid.predicate} '%#{value}%'"}
+```
 ## Filter types
 
 Filter does types conversion automatically.
@@ -83,4 +96,3 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize filter <tt>:group_name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.filters.group_name</tt>
-
