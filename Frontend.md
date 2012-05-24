@@ -29,7 +29,7 @@ In order to create a form you can use all set of rails built-in tools:
 (haml for readability)
 
 ``` haml
-- form_for UserGrid.new do |form|
+- form_for UserGrid.new, :html => {:method => :get} do |form|
   %div
     = f.label :name
     = f.text_field :name
