@@ -1,0 +1,25 @@
+# Scope
+
+## Simple scope definition
+
+Datagrid scope as assets source to be queried from the database.
+In most cases it is a model class with some default ORM scopes like `order` or `includes`:
+
+``` ruby
+class MyGrid
+ include Datagrid
+ scope { Project.includes(:category) }
+end
+```
+
+Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord), get wether filters and columns defined below has order.
+
+
+In some cases you need to change the scope of the fly:
+
+``` ruby
+grid = MyGrid.new
+grid.scope do
+
+# TODO compete this doc
+``` 
