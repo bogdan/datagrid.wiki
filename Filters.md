@@ -55,9 +55,10 @@ The following filter types are supported:
 * <tt>:default</tt> (default) - leave value as is
 * <tt>:date</tt> - converts value to date using date parser
 * <tt>:enum</tt> - designed to be collection select. Additional options for easy form generation:
-  * <tt>:select</tt> (required) - collection of values to match against.
+  * Has required option <tt>:select</tt> - collection of values to match against.
 * <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
 * <tt>:integer</tt> - converts given value to integer.
+* <tt>:float</tt> - converts given value to float.
 * <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful.
 * <tt>:string</tt>
   
