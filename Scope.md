@@ -15,11 +15,13 @@ end
 Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord), get wether filters and columns defined below has order.
 
 
-In some cases you need to change the scope of the fly:
+In some cases you need to change the scope of the fly (version >= 0.6.1):
 
 ``` ruby
 grid = MyGrid.new
 grid.scope do
+  current_user.projects
+end
 
-# TODO compete this doc
+grid.assets # SELECT * FROM projects WHERE projects.user_id = ?
 ``` 
