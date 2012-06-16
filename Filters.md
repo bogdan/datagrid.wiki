@@ -40,12 +40,12 @@ Optionally you can pass a scope as second argument and datagrid object as third 
 # this is the default
 filter(:name, :string) # {|value| where(:name => value}
 # easy use case:
-filter(:name, :string) {|value| where("name ilike '%#{value}%'"}
+filter(:name, :string) {|value| where("name ilike '%#{value}%'")}
 # use case without `instance_eval`
-filter(:name, :string) {|value, scope| scope.where("name ilike '%#{value}%'"}
+filter(:name, :string) {|value, scope| scope.where("name ilike '%#{value}%'")}
 # very advanced use case
 filter(:predicate, :enum, :select => ["like", "ilike"]) {|value| scoped } #dummy filter
-filter(:name, :string) {|value, scope, grid| scope.where("name #{grid.predicate} '%#{value}%'"}
+filter(:name, :string) {|value, scope, grid| scope.where("name #{grid.predicate} '%#{value}%'")}
 ```
 ## Filter types
 
