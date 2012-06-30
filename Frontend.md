@@ -82,6 +82,7 @@ Supported options:
 * `:html` - hash of attributes for `<table>` tag 
 * `:order` - If false do not generate ordering controlls. Default: `true`.
 * `:cycle` - Used as arguments for `cycle` for each row. Default: false. Example: `:cycle => ["odd", "even"]`.
+* `:columns` - Array of column names to display. Used in case when same grid class is used in different places and needs different columns. Default: all defined columns. (version >= 0.6.3)
 
 
 
@@ -134,5 +135,4 @@ This will create the following files in your rails root directory:
 ```
 
 Now You are able to customize whatever You want.
-
 
