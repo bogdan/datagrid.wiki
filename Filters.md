@@ -61,7 +61,7 @@ The following filter types are supported:
 * <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
 * <tt>:integer</tt> - converts given value to integer.
 * <tt>:float</tt> - converts given value to float (version >= 0.6.1).
-* <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful. [Localization example](https://gist.github.com/3038557).
+* <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful. [Localization example (version >= 0.6.3)](https://gist.github.com/3038557).
 * <tt>:string</tt>
   
 ## Filter options
