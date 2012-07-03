@@ -39,8 +39,8 @@ Optionally you can pass a scope as second argument and datagrid object as third 
 ``` ruby
 # this is the default
 filter(:name, :string) # {|value| where(:name => value}
-# alternative default when filter has same name as search scope
-filter(:limit, :integer) # {|value| limit(value) }
+# alternative default when filter has same name as search scope (version >= 0.6.3)
+filter(:limit, :integer) # {|value| limit(value) } 
 # easy use case:
 filter(:name, :string) {|value| where("name ilike '%#{value}%'")}
 # use case without `instance_eval`
@@ -61,7 +61,7 @@ The following filter types are supported:
 * <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
 * <tt>:integer</tt> - converts given value to integer.
 * <tt>:float</tt> - converts given value to float (version >= 0.6.1).
-* <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful.
+* <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful. [Localization example](https://gist.github.com/3038557).
 * <tt>:string</tt>
   
 ## Filter options
