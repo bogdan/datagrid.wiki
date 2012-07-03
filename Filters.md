@@ -39,6 +39,8 @@ Optionally you can pass a scope as second argument and datagrid object as third 
 ``` ruby
 # this is the default
 filter(:name, :string) # {|value| where(:name => value}
+# alternative default when filter has same name as search scope
+filter(:limit, :integer) # {|value| limit(value) }
 # easy use case:
 filter(:name, :string) {|value| where("name ilike '%#{value}%'")}
 # use case without `instance_eval`
