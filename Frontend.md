@@ -104,7 +104,7 @@ In order to avoid pagination dependency, do the following in your controllers:
 # WillPaginate
 @assets = @grid.assets.paginate(:page => params[:page], :per_page => 20)
 # Kaminari
-@assets = @grid.assets.per(10).page(params[:page]).
+@assets = @grid.assets.page(params[:page]).per(10)
 # OMG paginate
 @assets = @grid.assets.paginate_to_the_max
 ```
