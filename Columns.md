@@ -11,7 +11,7 @@ Example:
     end
 
     column(:name)
-    column(:group, :order => "groups.name")
+    column(:group, :order => "groups.name") do
       self.group.name
     end
     column(:active, :header => "Activated") do |user|
