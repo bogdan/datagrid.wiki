@@ -78,6 +78,8 @@ Options that could be passed to any filter type:
 
 ## Range filters
 
+** Deprecated from version 0.7.0. Use `:range => true` filter option instead.**
+
 In order to simplify the job - there are two helpers available `integer_range_filters` and `date_range_filters`. You can use them to define from and to filters at the same time:
 
 ``` ruby
