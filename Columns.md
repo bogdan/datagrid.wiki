@@ -106,9 +106,10 @@ column(:group_name, :order => "groups.name") { self.group.name }
 # Advanced use case
 column(
   :priority, 
+  # suppose that models with null priority will be always on bottom
   :order => "priority is not null desc, priority", 
   :order_desc => "prioritty is not null desc, priority desc"
-) # suppose that assets with null priority will be always on bottom
+) 
 # Disable order
 column(:title, :order => false)
 ```
@@ -145,4 +146,3 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
-
