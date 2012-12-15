@@ -64,8 +64,20 @@ You can also specify to render the block in the view context (via the :html opti
   # or do it in partial
   column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
 ```
-
+  
 Note that in this case html column won't appear in CSV export.
+
+If you want to have additional html formatting and have column to appear in CSV, you can pass a block as `:html` option (version >= 0.7.0):
+
+
+``` ruby
+  column(:created_at, :html => proc { |date| 
+    content_tag(:span, date, :class => "date")}
+  ) do |model|
+    model.created_at.to_date
+  end
+```
+
 
 For the most complicated columns you can also pass datagrid object itself:
 
@@ -130,5 +142,4 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
-
 
