@@ -100,14 +100,17 @@ Default: report column name if there is database column with this name. Passing 
 * <tt>:order_desc</tt> - descending order expression from this column. Default: "#{order} desc".
 
 ``` ruby
+# Basic use case
 column(:group_name, :order => "groups.name") { self.group.name }
 
+# Advanced use case
 column(
   :priority, 
   :order => "priority is not null desc, priority", 
   :order_desc => "prioritty is not null desc, priority desc"
 ) # suppose that assets with null priority will be always on bottom
-column(:title, :order => false) # To disable the order.
+# Disable order
+column(:title, :order => false)
 ```
 
 In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
