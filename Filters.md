@@ -57,6 +57,7 @@ The following filter types are supported:
 * <tt>:default</tt> (default) - leave value as is
 * <tt>:date</tt> - converts value to date using date parser
   * Has option <tt>:range</tt> - allows filter to accept a date range(version >= 0.7.0).
+  * You are able to customize a date format. See [[[Configuration]]] for more info (version >= 0.8.2)
 * <tt>:enum</tt> - designed to be collection select. Additional options for easy form generation:
   * Has required option <tt>:select</tt> - collection of values to match against.
 * <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
