@@ -5,4 +5,5 @@ Sections:
 * [[Columns]] - explains all staff related to column definition and ordering
 * [[Filters]] - explains how to define filters
 * [[Frontend]] - building easy GUI for your reports
+* [[Configuration]] - datagrid global config variables
 * [[PDF export]] - small code snippet how to export
