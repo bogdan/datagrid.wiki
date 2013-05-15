@@ -24,6 +24,17 @@ end
 
 ## Form builder
 
+
+### Basic method (version >= 0.8.2)
+
+Use datagrid built-in partial:
+
+``` haml
+= datagrid_form_for @grid, :url => report_path, :other_form_for_option => value
+```
+
+### Advanced method
+
 In order to create a form you can use all set of rails built-in tools:
 
 (haml for readability)
@@ -126,13 +137,12 @@ rake datagrid:copy_partials
 This will create the following files in your rails root directory:
 
 ```
-|~app/
-| `~views/
-|   `~datagrid/
-|     |-_head.html.erb
-|     |-_row.html.erb
-|     `-_table.html.erb
+app/views/datagrid
+├── _form.html.erb (version >= 0.8.2)
+├── _head.html.erb
+├── _order_for.html.erb
+├── _row.html.erb
+└── _table.html.erb
 ```
 
 Now You are able to customize whatever You want.
-
