@@ -33,6 +33,8 @@ Use datagrid built-in partial:
 = datagrid_form_for @grid, :url => report_path, :other_form_for_option => value
 ```
 
+`datagrid_form_for` supports the same options as Rails `form_for` helper.
+
 ### Advanced method
 
 In order to create a form you can use all set of rails built-in tools:
