@@ -126,9 +126,9 @@ And then render paginated collection:
 <%= datagrid_table(@grid, @assets, options) %>
 ```
 
-## Table customization
+## Modifying built-in partials
 
-If You need serious customization of datagrid `<table>` and HTML Columns doesn't help(see Column Value section in [[Columns]]), you can customize datagrid internal views by running:
+If You need serious customization of datagrid helpers and all customization options doesn't help, you can customize datagrid internal views by running:
 
 ``` sh
 rake datagrid:copy_partials
