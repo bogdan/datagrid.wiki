@@ -77,20 +77,6 @@ Options that could be passed to any filter type:
 * <tt>:allow_nil</tt> - determines if filter should be called if filter value is nil. Default: false.
 * <tt>:allow_blank</tt> - determines if filter should be called if filter value is #blank?. Default: false.
 
-## Range filters
-
-**Deprecated from version 0.7.0. Use `:range => true` filter option instead.**
-
-In order to simplify the job - there are two helpers available `integer_range_filters` and `date_range_filters`. You can use them to define from and to filters at the same time:
-
-``` ruby
-integer_range_filters(:comments_count, {:header => "Comments greater than", :default => 0}, {:header => "Comments less then"})
-```
-
-2nd and 3rd arguments are options to pass for corresponding filter. 
-
-
-
 ## Localization
 
 Filter label in the form can be specified with <tt>:header</tt> option.
