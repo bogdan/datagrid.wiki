@@ -59,7 +59,7 @@ If you don't like <tt>instance_eval</tt> you can use asset as first argument:
 
 ### HTML and data(CSV) columns (version >= 0.9.1)
 
-Sometimes you might need a different formatting is you output a column value CSV and HTML.
+Sometimes you might need a different formatting for column value in CSV and HTML.
 In this case you can use the following construction:
 
 ``` ruby
