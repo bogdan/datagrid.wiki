@@ -57,27 +57,31 @@ If you don't like <tt>instance_eval</tt> you can use asset as first argument:
   column(:completed) { |asset| asset.completed? }
 ```
 
-You can also specify to render the block in the view context (via the :html option) :
+### HTML and data(CSV) columns (version >= 0.9.1)
+
+Sometimes you might need a different formatting is you output a column value CSV and HTML.
+In this case you can use the following construction:
 
 ``` ruby
-  column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
-  # or do it in partial
-  column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
-```
-  
-Note that in this case html column won't appear in CSV export.
-
-If you want to have additional html formatting and have column to appear in CSV, you can pass a block as `:html` option (version >= 0.7.0):
-
-
-``` ruby
-  column(:created_at, :html => proc { |date| 
-    content_tag(:span, date, :class => "date")}
-  ) do |model|
-    model.created_at.to_date
+column(:name) do |asset|
+  format(asset.name) do |value|
+    content_tag(:strong, value)
   end
+end
 ```
 
+Now when you render an HTML table you will see `<strong>NAME</strong>`
+While in CSV it won't be wrapped with `<strong>` tag.
+
+You can specify if given column should only appear in html view (via the :html option) :
+
+``` ruby
+column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
+# or do it in partial
+column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
+# if you want to hide a column only from html view and have it only in csv export.
+column(:id, :html => false)
+```
 
 For the most complicated columns you can also pass datagrid object itself:
 
@@ -86,9 +90,21 @@ For the most complicated columns you can also pass datagrid object itself:
     where("category LIKE '%#{value}%'")
   end
 
-  column(:exact_category) do |asset, grid|
+  column(:exactly_matches_category) do |asset, grid|
     asset.category == grid.category
   end
+```
+
+Even more advanced example:
+
+``` ruby
+filter(:period, :date, :range => true) do |value|
+  nil # dummy filter
+end
+
+column(:number_of_purchases) do |asset, purchases|
+  asset.purchases.where(:created_at => purchases.period)
+end
 ```
 
 ## Ordering
@@ -122,16 +138,6 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
 ``` ruby
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
-
-## URLs
-
-In order to make your column a link to some page pass `:url` option that should be a block that generates link:
-
-``` ruby
-column(:email, :url => proc {|user| "mailto:#{user.email}"})
-column(:name, :url => proc {|user| Rails.application.routes.url_helpers.user_path(user) })
-```
-
 
 ## Localization
 
