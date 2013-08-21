@@ -48,7 +48,7 @@ If no block given column it is generated automatically by sending column name me
 The block could have no arguments(<tt>instance_eval</tt> for each asset will be used). 
 
 ``` ruby
-  column(:completed) { self.completed? }
+  column(:completed) { completed? }
 ```
 
 If you don't like <tt>instance_eval</tt> you can use asset as first argument:
