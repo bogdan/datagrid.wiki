@@ -21,8 +21,9 @@ grid = ProjectsGrid.new(params[:my_grid]) do
   current_user.projects
 end
 
-grid.assets # => SELECT * FROM projects WHERE projects.user_id = ? AND [other filter conditions]
-``` 
+grid.assets # => SELECT * FROM projects WHERE projects.user_id = ? AND [other filtering conditions]
+
+```
 
 Scope can always be retrieved and redefined at instance level:
 
