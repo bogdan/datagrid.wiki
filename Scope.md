@@ -17,8 +17,7 @@ Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord),
 In some cases you can to change the scope of the fly (version >= 0.6.1):
 
 ``` ruby
-grid = MyGrid.new
-grid.scope do
+grid = ProjectsGrid.new(params[:my_grid]) do
   current_user.projects
 end
 
