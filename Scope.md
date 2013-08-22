@@ -14,7 +14,7 @@ end
 
 Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord), get wether filters and columns defined below has order.
 
-In some cases you can to change the scope of the fly (version >= 0.6.1):
+You can set scope at instance level (version >= 0.9.2):
 
 ``` ruby
 grid = ProjectsGrid.new(params[:my_grid]) do
