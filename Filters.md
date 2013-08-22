@@ -51,21 +51,85 @@ filter(:name, :string) {|value, scope, grid| scope.where("name #{grid.predicate}
 ```
 ## Filter types
 
-Filter does types conversion automatically.
+Filter does type conversion automatically.
 The following filter types are supported:
 
-* <tt>:default</tt> (default) - leave value as is
-* <tt>:date</tt> - converts value to date using date parser
-  * Has option <tt>:range</tt> - allows filter to accept a date range(version >= 0.7.0).
-  * You are able to customize a date format. See [[Configuration]] for more info (version >= 0.8.2)
-* <tt>:enum</tt> - designed to be collection select. Additional options for easy form generation:
-  * Has required option <tt>:select</tt> - collection of values to match against.
-* <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
+* default
+* date
+* enum
+* boolean
+* eboolean
+* integer
+* float
+* string
+
+### Default
+
+<tt>:default</tt> (default) - leave value as is
+
+
+### Date 
+
+<tt>:date</tt> - converts value to date using date parser
+Has option <tt>:range</tt> - allows filter to accept a date range(version >= 0.7.0).
+You are able to customize a date format. See [[Configuration]] for more info (version >= 0.8.2)
+
+``` ruby
+# Date range filter defaults to last month
+# Note that default date range is wrapped with proc to let datagrid recalculate it 
+# every time filter is rendered. 
+filter(:created_at, :date, range => true, :default => proc { [1.month.ago.to_date, Date.today]})
+```
+
+### Enumerable 
+
+<tt>:enum</tt> - designed to be collection select. Additional options for easy form generation:
+Has required option <tt>:select</tt> - collection of values to match against.
+
+``` ruby
+# Enumeration filter allows to pick up multiple categories to filter
+# Note that select option value is wrapped with proc to let datagrid  
+# all current categories available in database.
+filter(:category_id, :enum :select => proc { Category.all.map {|c| [c.name, c.id] }, :multiple => true)
+
+```
+
+### Boolean
+
+<tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
+This filter is rarely used due to its restriction of something to be true or false while "i don't care" is not possible with this filter. Use <tt>:eboolean</tt> to have more controll
+
+
+### Integer
+
 * <tt>:integer</tt> - converts given value to integer.
   * Has option <tt>:range</tt> - allows filter to accept an integer range (version >= 0.7.0).
+
+``` ruby
+# Integer range filter defaults to more than one post.
+filter(:posts_count, :integer, :range => true, :default => [1, nil])
+```
+
+
+### Float
+
 * <tt>:float</tt> - converts given value to float (version >= 0.6.1).
-* <tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". Could be useful. [Localization example (version >= 0.6.3)](https://gist.github.com/3038557).
-* <tt>:string</tt>
+
+### Eboolean
+
+<tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". [Localization example (version >= 0.6.3)](https://gist.github.com/3038557).
+
+``` ruby
+filter(:active, :eboolean)
+```
+
+### String
+
+* <tt>:string</tt> - converts given value to string
+
+``` ruby
+filter(:email, :string)
+```
   
 ## Filter options
 
@@ -76,6 +140,14 @@ Options that could be passed to any filter type:
 * <tt>:multiple</tt> - if true multiple values can be assigned to this filter. Default: false.
 * <tt>:allow_nil</tt> - determines if filter should be called if filter value is nil. Default: false.
 * <tt>:allow_blank</tt> - determines if filter should be called if filter value is #blank?. Default: false.
+
+## Filter types examples
+
+
+
+
+
+
 
 ## Localization
 
