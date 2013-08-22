@@ -6,7 +6,7 @@ Datagrid scope as assets source to be queried from the database.
 In most cases it is a model class with some default ORM scopes like `order` or `includes`:
 
 ``` ruby
-class MyGrid
+class ProjectsGrid
  include Datagrid
  scope { Project.includes(:category) }
 end
