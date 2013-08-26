@@ -31,7 +31,7 @@ Scope can always be retrieved and redefined at instance level:
 grid.scope # => SELECT * FROM projects WHERE projects.user_id = ?
 
 # Reset scope to default class value
-grid.reset_scope
+grid.reset_scope # version >= 0.9.3
 grid.assets # => SELECT * FROM projects
 
 # Overwriting the scope
