@@ -85,7 +85,7 @@ class MerchantsGrid
 end
 ```
 
-### HTML and data(CSV) columns (version >= 0.9.1)
+### HTML Columns (version >= 0.9.1)
 
 Sometimes you might need a different formatting for column value in CSV and HTML.
 In this case you can use the following construction:
@@ -99,7 +99,7 @@ end
 ```
 
 Now when you render an HTML table you will see `<strong>NAME</strong>`
-While in CSV it won't be wrapped with `<strong>` tag.
+While in CSV (or any other non-HTML representation) it won't be wrapped with `<strong>` tag.
 
 You can specify if given column should only appear in html view (via the :html option) :
 
