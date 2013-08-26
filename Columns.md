@@ -102,8 +102,8 @@ filter(:period, :date, :range => true) do |value|
   nil # dummy filter
 end
 
-column(:number_of_purchases) do |asset, purchases|
-  asset.purchases.where(:created_at => purchases.period)
+column(:number_of_purchases) do |asset, grid|
+  asset.purchases.where(:created_at => grid.period)
 end
 ```
 
