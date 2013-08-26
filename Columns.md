@@ -75,9 +75,9 @@ Even more advanced example:
 ``` ruby
 class MerchantsGrid
  scope { Merchant }
-  filter(:period, :date, :range => true) do |value|
-    nil # dummy filter
-  end
+  
+  # Dummy filter is not automatically applied to scope
+  filter(:period, :date, :range => true, :dummy => true)
 
   column(:number_of_purchases) do |merchant, grid|
     merchant.purchases.where(:created_at => grid.period).count
