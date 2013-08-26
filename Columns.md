@@ -70,7 +70,7 @@ For the most complicated columns you can also pass datagrid object itself:
   end
 ```
 
-Even more advanced example:
+Even more advanced example (version >= 0.9.3):
 
 ``` ruby
 class MerchantsGrid
