@@ -103,7 +103,7 @@ filter(:period, :date, :range => true) do |value|
 end
 
 column(:number_of_purchases) do |asset, grid|
-  asset.purchases.where(:created_at => grid.period)
+  asset.purchases.where(:created_at => grid.period).count
 end
 ```
 
