@@ -57,31 +57,6 @@ If you don't like <tt>instance_eval</tt> you can use asset as first argument:
   column(:completed) { |asset| asset.completed? }
 ```
 
-### HTML and data(CSV) columns (version >= 0.9.1)
-
-Sometimes you might need a different formatting for column value in CSV and HTML.
-In this case you can use the following construction:
-
-``` ruby
-column(:name) do |asset|
-  format(asset.name) do |value|
-    content_tag(:strong, value)
-  end
-end
-```
-
-Now when you render an HTML table you will see `<strong>NAME</strong>`
-While in CSV it won't be wrapped with `<strong>` tag.
-
-You can specify if given column should only appear in html view (via the :html option) :
-
-``` ruby
-column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
-# or do it in partial
-column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
-# if you want to hide a column only from html view and have it only in csv export.
-column(:id, :html => false)
-```
 
 For the most complicated columns you can also pass datagrid object itself:
 
@@ -109,6 +84,33 @@ class MerchantsGrid
   end
 end
 ```
+
+### HTML and data(CSV) columns (version >= 0.9.1)
+
+Sometimes you might need a different formatting for column value in CSV and HTML.
+In this case you can use the following construction:
+
+``` ruby
+column(:name) do |asset|
+  format(asset.name) do |value|
+    content_tag(:strong, value)
+  end
+end
+```
+
+Now when you render an HTML table you will see `<strong>NAME</strong>`
+While in CSV it won't be wrapped with `<strong>` tag.
+
+You can specify if given column should only appear in html view (via the :html option) :
+
+``` ruby
+column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
+# or do it in partial
+column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
+# if you want to hide a column only from html view and have it only in csv export.
+column(:id, :html => false)
+```
+
 
 ## Ordering
 
