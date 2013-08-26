@@ -17,11 +17,11 @@ Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord),
 You can set scope at instance level (version >= 0.9.2):
 
 ``` ruby
-grid = ProjectsGrid.new(params[:my_grid]) do
-  current_user.projects
+grid = ProjectsGrid.new(params[:my_grid]) do |scope|
+  scope.where(:owner_id => current_user.id)
 end
 
-grid.assets # => SELECT * FROM projects WHERE projects.user_id = ? AND [other filtering conditions]
+grid.assets # => SELECT * FROM projects WHERE projects.owner_id = ? AND [other filtering conditions]
 
 ```
 
@@ -31,5 +31,9 @@ Scope can always be retrieved and redefined at instance level:
 grid.scope # => SELECT * FROM projects WHERE projects.user_id = ?
 
 # Reset scope to default class value
-grid.scope = grid.class.scope 
+grid.reset_scope
+grid.assets # => SELECT * FROM projects
+
+# Overwriting the scope
+grid.scope { current_user.projects }
 ```
