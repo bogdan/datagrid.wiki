@@ -98,12 +98,15 @@ For the most complicated columns you can also pass datagrid object itself:
 Even more advanced example:
 
 ``` ruby
-filter(:period, :date, :range => true) do |value|
-  nil # dummy filter
-end
+class MerchantsGrid
+ scope { Merchant }
+  filter(:period, :date, :range => true) do |value|
+    nil # dummy filter
+  end
 
-column(:number_of_purchases) do |asset, grid|
-  asset.purchases.where(:created_at => grid.period).count
+  column(:number_of_purchases) do |merchant, grid|
+    merchant.purchases.where(:created_at => grid.period).count
+  end
 end
 ```
 
