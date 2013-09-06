@@ -34,6 +34,6 @@ grid.scope # => SELECT * FROM projects WHERE projects.user_id = ?
 grid.reset_scope # version >= 0.9.3
 grid.assets # => SELECT * FROM projects
 
-# Overwriting the scope
+# Overwriting the scope (ignore previously defined)
 grid.scope { current_user.projects }
 ```
