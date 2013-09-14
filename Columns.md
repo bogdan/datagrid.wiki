@@ -144,6 +144,36 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
 
+## Columns visibility
+
+### Instance API
+
+You are able to show only specific columns in certain context.
+The `column_names` instance accessor can be used for that:
+
+``` ruby
+grid = UsersGrid.new
+grid.data # => [["Id", "Name" "Disabled"], [1, "Allan", true], [2, "Bogdan", false]]
+grid.column_names = [:id, :name]
+grid.data # => [["Id", "Name], [1, "Allan"], [2, "Bogdan"]]
+grid.column_names = nil # Reset to default
+grid.data # => [["Id", "Name" "Disabled"], [1, "Allan", true], [2, "Bogdan", false]]
+```
+
+### Frontend (version >= 1.0)
+
+Column selection can be available as `select[multiple]` in datagrid form. 
+Use `column_names_filter` to reach that behavior.
+`column_names_filter` accepts same options as `:enum` filter.
+
+``` ruby
+column_names_filter(:header => "Column")
+```
+
+There is several column options that helps to control column names filter content
+
+* `:mandatory` - makes column impossible to disable. Hides it from `column_names_filter` selection
+
 ## Localization
 
 Column header can be specified with <tt>:header</tt> option:
