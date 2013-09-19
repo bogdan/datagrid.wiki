@@ -174,6 +174,23 @@ There is several column options that helps to control column names filter conten
 
 * `:mandatory` - makes column impossible to disable. Hides it from `column_names_filter` selection
 
+Example:
+
+```
+column_names_filter
+column(:id, :mandatory => true)
+column(:name, :mandatory => true)
+column(:category, :mandatory => true)
+[:posts, :comments, :projects].each do |association|
+  column(:"number_of_#{association}") do |model|
+    model.send(association).count
+  end
+end
+```
+
+In this case column names `select` will only contain counter columns. `id name category` columns will be always present.
+
+
 ## Localization
 
 Column header can be specified with <tt>:header</tt> option:
