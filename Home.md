@@ -7,3 +7,8 @@ Sections:
 * [[Frontend]] - building easy GUI for your reports
 * [[Configuration]] - datagrid global config variables
 * [[PDF export]] - small code snippet how to export
+* Localization:
+  * [[Columns#localization]]
+  * [[Filters#locatization]]
+  * [[Frontend#localization]]
+
