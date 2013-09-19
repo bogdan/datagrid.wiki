@@ -151,4 +151,5 @@ Now You are able to customize whatever You want.
 ## Localization
 
 Here are all datagrid custom localization keys that you can overwrite at application level:
-Misc localization keys can be found here: https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml
+
+https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml
