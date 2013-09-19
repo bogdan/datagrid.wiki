@@ -190,6 +190,12 @@ end
 
 In this case column names `select` will only contain counter columns. `id name category` columns will be always present.
 
+You can manually specify which columns should be selectable by end user:
+
+``` ruby
+column_names_filter(:select => [:metric_one, :metric_two, :metric_three])
+``` 
+
 
 ## Localization
 
