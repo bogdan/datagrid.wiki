@@ -204,5 +204,3 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
-
-Misc localization keys can be found here: https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml
