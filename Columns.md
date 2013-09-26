@@ -133,6 +133,13 @@ column(
 ) 
 # Disable order
 column(:title, :order => false)
+
+# Order by joined table
+column(:profile_updated_at, :order => proc { |scope|
+  scope.join(:profile).order("profiles.updated_at")
+}) do |model|
+  model.profile.updated_at.to_date
+end 
 ```
 
 In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
