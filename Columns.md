@@ -155,11 +155,10 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
 
 ## Default column options
 
-You can specify default options for entire grid by using `default_column_options` accessor methods
-They still can be overwritten at column level.      
+You can specify default options for entire grid by using `default_column_options` accessor methods.
+They still can be overwritten at column level.
 
-
-``` ruby                                                    
+``` ruby
 # Disable default order                           
 self.default_column_options = { :order => false } 
 # Makes entire report HTML                        
