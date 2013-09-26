@@ -153,6 +153,19 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
 
+## Default column options
+
+You can specify default options for entire grid by using `default_column_options` accessor methods
+They still can be overwritten at column level.      
+
+
+``` ruby                                                    
+# Disable default order                           
+self.default_column_options = { :order => false } 
+# Makes entire report HTML                        
+self.default_column_options = { :html => true }   
+```
+
 ## Columns visibility
 
 ### Instance API
