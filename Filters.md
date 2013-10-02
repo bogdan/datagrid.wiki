@@ -141,13 +141,6 @@ Options that could be passed to any filter type:
 * <tt>:allow_nil</tt> - determines if filter should be called if filter value is nil. Default: false.
 * <tt>:allow_blank</tt> - determines if filter should be called if filter value is #blank?. Default: false.
 
-## Filter types examples
-
-
-
-
-
-
 
 ## Localization
 
