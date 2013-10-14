@@ -140,7 +140,10 @@ Options that could be passed to any filter type:
 
 ``` ruby
 filter(:period, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today] })
+```
+
 * <tt>:multiple</tt> - if true multiple values can be assigned to this filter. By default multiple values are parsed from string using `,` separator. But you can specify a different separator as option value. Default: false.
+
 ``` ruby
 filter(:id, :integer, :multiple => true)
 
