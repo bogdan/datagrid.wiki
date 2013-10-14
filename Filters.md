@@ -137,9 +137,19 @@ Options that could be passed to any filter type:
 
 * <tt>:header</tt> - human readable name of the filter. Default: generated from the filter name.
 * <tt>:default</tt> - default value of the filter. Default: nil.
-* <tt>:multiple</tt> - if true multiple values can be assigned to this filter. Default: false.
+
+``` ruby
+filter(:period, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today] })
+* <tt>:multiple</tt> - if true multiple values can be assigned to this filter. By default multiple values are parsed from string using `,` separator. But you can specify a different separator as option value. Default: false.
+``` ruby
+filter(:id, :integer, :multiple => true)
+
+Grid.new(:id => "1,2").assets # => select * from <table> where id in (1,2)
+```
+
 * <tt>:allow_nil</tt> - determines if filter should be called if filter value is nil. Default: false.
 * <tt>:allow_blank</tt> - determines if filter should be called if filter value is #blank?. Default: false.
+
 
 
 ## Localization
