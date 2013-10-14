@@ -135,11 +135,17 @@ filter(:email, :string)
 
 Options that could be passed to any filter type:
 
+
 * <tt>:header</tt> - human readable name of the filter. Default: generated from the filter name.
+
+``` ruby
+filter(:id, :interger, :header => "Identifier")
+```
+
 * <tt>:default</tt> - default value of the filter. Default: nil.
 
 ``` ruby
-filter(:period, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today] })
+filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today] })
 ```
 
 * <tt>:multiple</tt> - if true multiple values can be assigned to this filter. By default multiple values are parsed from string using `,` separator. But you can specify a different separator as option value. Default: false.
