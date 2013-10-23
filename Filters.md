@@ -46,7 +46,7 @@ filter(:name, :string) {|value| where("name ilike '%#{value}%'")}
 # use case without `instance_eval`
 filter(:name, :string) {|value, scope| scope.where("name ilike '%#{value}%'")}
 # very advanced use case
-filter(:predicate, :enum, :select => ["like", "ilike"]) {|value| scoped } #dummy filter
+filter(:predicate, :enum, :select => ["like", "ilike"], :dummy => true) # version >= 1.0.0
 filter(:name, :string) {|value, scope, grid| scope.where("name #{grid.predicate} '%#{value}%'")}
 ```
 ## Filter types
