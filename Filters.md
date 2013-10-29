@@ -62,6 +62,7 @@ The following filter types are supported:
 * integer
 * float
 * string
+* dynamic
 
 ### Default
 
@@ -130,7 +131,20 @@ filter(:active, :eboolean)
 ``` ruby
 filter(:email, :string)
 ```
-  
+
+### Dynamic
+
+Provides a builder for dynamic SQL condition, that allows to specify a field, compare operation (equal, like, greater equal, less equal) and value you want to compare to
+
+``` ruby
+filter(:condition1, :dynamic)
+filter(:condition2, :dynamic)
+
+UsersGrid.new(:condition1 => [:name, "=~", "John"], :condition2 => [:posts_count, ">=", 1])
+UsersGrid.assets # SELECT * FROM users WHERE name like '%John%' and posts_count >= 1
+```
+
+
 ## Filter options
 
 Options that could be passed to any filter type:
