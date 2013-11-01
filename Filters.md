@@ -118,7 +118,7 @@ filter(:posts_count, :integer, :range => true, :default => [1, nil])
 
 ### Eboolean
 
-<tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". [Localization example (version >= 0.6.3)](https://gist.github.com/3038557).
+<tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". [Localization example (version >= 0.6.3)](https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml).
 
 ``` ruby
 filter(:active, :eboolean)
