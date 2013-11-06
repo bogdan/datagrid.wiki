@@ -188,7 +188,7 @@ Use `column_names_filter` to reach that behavior.
 `column_names_filter` accepts same options as `:enum` filter.
 
 ``` ruby
-column_names_filter(:header => "Column")
+column_names_filter(:header => "Column", :checkboxes => true)
 ```
 
 There is several column options that helps to control column names filter content
