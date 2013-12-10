@@ -93,7 +93,7 @@ There is additional <tt>:checkboxes</tt>. If <tt>true</tt> `datagrid_filter` wil
 # Enumeration filter allows to pick up multiple categories to filter
 # Note that select option value is wrapped with proc to let datagrid  
 # all current categories available in database.
-filter(:category_id, :enum, :select => proc { Category.all.map {|c| [c.name, c.id] }, :multiple => true)
+filter(:category_id, :enum, :select => proc { Category.all.map {|c| [c.name, c.id] }}, :multiple => true)
 ```
 
 ### Boolean
