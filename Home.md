@@ -9,6 +9,6 @@ Sections:
 * [[PDF export]] - small code snippet how to export
 * Localization:
   * [[Columns#localization]]
-  * [[Filters#locatization]]
+  * [[Filters#localization]]
   * [[Frontend#localization]]
 
