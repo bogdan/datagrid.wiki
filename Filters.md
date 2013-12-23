@@ -79,7 +79,7 @@ You are able to customize a date format. See [[Configuration]] for more info (ve
 # Date range filter defaults to last month
 # Note that default date range is wrapped with proc to let datagrid recalculate it 
 # every time filter is rendered. 
-filter(:created_at, :date, range => true, :default => proc { [1.month.ago.to_date, Date.today]})
+filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today]})
 ```
 
 ### Enumerable 
