@@ -18,6 +18,7 @@ In this case `GET` method should be always used in a form. And controller will l
 class MyReportsController < ApplicationController
   def index
     @report = MyReport.new(params[:my_report])
+    @assets = @report.assets.page(params[:page]) # See pagination section
   end
 end
 ```
