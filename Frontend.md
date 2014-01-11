@@ -84,11 +84,9 @@ There is a simple helper set of helpers that allows you display report.
 The most common way of doing it is (require any pagination gem, [will\_paginate](https://github.com/mislav/will_paginate) gem is used as an example):
 
 ``` haml
-- assets = @report.assets.paginate(:page => params[:page])
-
-%div== Total #{assets.total}
-= datagrid_table(@report, assets)
-= will_paginate assets
+%div== Total #{@assets.total}
+= datagrid_table(@report, @assets)
+= will_paginate @assets
 ```
 
 Supported options:
