@@ -180,6 +180,39 @@ grid.data # => [["Id", "Name], [1, "Allan"], [2, "Bogdan"]]
 grid.column_names = nil # Reset to default
 grid.data # => [["Id", "Name" "Disabled"], [1, "Allan", true], [2, "Bogdan", false]]
 ```
+There is several column options that helps to control column names filter content
+
+* `:mandatory` - makes column impossible to disable. Hides it from `column_names_filter` selection
+
+When you specify at least one `mandatory` column in a grid the column visibility mechanism become different:
+
+* only mandatory columns are displayed by default
+* non-mandatory columns need to be explicitly enabled by `column_names` attribute
+
+Example:
+
+```
+class Grid
+  include Datagrid
+  scope { User }
+  column(:id, :mandatory => true)
+  column(:name, :mandatory => true)
+  column(:category)
+  [:posts, :comments].each do |association|
+    column(:"number_of_#{association}") do |model|
+      model.send(association).count
+    end
+  end
+end
+
+grid = Grid.new
+grid.data # => [["Id", "Name"], [1, "Bogdan Gusiev"], [2, "Dominic Coryell"]]
+grid.column_names = ["category", "number_of_posts"]
+grid.data # => [ ["Id", "Name", "Category", "Number of posts], 
+          #      [1, "Bogdan Gusiev", "developer", 5], 
+          #      [2, "Dominic Coryell", "manager", 3] ]
+```
+
 
 ### Frontend (version >= 1.0)
 
@@ -191,23 +224,7 @@ Use `column_names_filter` to reach that behavior.
 column_names_filter(:header => "Column", :checkboxes => true)
 ```
 
-There is several column options that helps to control column names filter content
 
-* `:mandatory` - makes column impossible to disable. Hides it from `column_names_filter` selection
-
-Example:
-
-```
-column_names_filter
-column(:id, :mandatory => true)
-column(:name, :mandatory => true)
-column(:category, :mandatory => true)
-[:posts, :comments, :projects].each do |association|
-  column(:"number_of_#{association}") do |model|
-    model.send(association).count
-  end
-end
-```
 
 In this case column names `select` will only contain counter columns. `id name category` columns will be always present.
 
@@ -217,6 +234,7 @@ You can manually specify which columns should be selectable by end user:
 column_names_filter(:select => [:metric_one, :metric_two, :metric_three])
 ```
 
+In this way you can hide columns from end user.
 
 ## Localization
 
