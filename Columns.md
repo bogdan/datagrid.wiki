@@ -183,7 +183,7 @@ grid.data # => [["Id", "Name" "Disabled"], [1, "Allan", true], [2, "Bogdan", fal
 
 ### Frontend (version >= 1.0)
 
-Column selection can be available as `select[multiple]` in datagrid form. 
+Column selection can be available as `select[multiple]` or several `input[type=checkbox]` in datagrid form. 
 Use `column_names_filter` to reach that behavior.
 `column_names_filter` accepts same options as `:enum` filter.
 
