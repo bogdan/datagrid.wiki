@@ -58,7 +58,7 @@ The following filter types are supported:
 * date
 * enum
 * boolean
-* eboolean
+* xboolean 
 * integer
 * float
 * string
@@ -99,7 +99,7 @@ filter(:category_id, :enum, :select => proc { Category.all.map {|c| [c.name, c.i
 ### Boolean
 
 <tt>:boolean</tt> - converts value to true or false depending on whether it looks truly or not
-This filter is rarely used due to its restriction of something to be true or false while "i don't care" is not possible with this filter. Use <tt>:eboolean</tt> to have more controll
+This filter is rarely used due to its restriction of something to be true or false while "i don't care" is not possible with this filter. Use <tt>:xboolean</tt> to have more control.
 
 
 ### Integer
@@ -117,12 +117,12 @@ filter(:posts_count, :integer, :range => true, :default => [1, nil])
 
 * <tt>:float</tt> - converts given value to float (version >= 0.6.1).
 
-### Eboolean
+### Xboolean (version >= 1.0.4)
 
-<tt>:eboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". [Localization example (version >= 0.6.3)](https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml).
+<tt>:xboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". [Localization example](https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml).
 
 ``` ruby
-filter(:active, :eboolean)
+filter(:active, :xboolean)
 ```
 
 ### String
