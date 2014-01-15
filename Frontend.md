@@ -1,5 +1,12 @@
 ## Description
 
+The most easy way to start with datagrid frontend is using the generator.
+
+``` sh
+rails generate datagrid:scaffold <model in plural> # e.g. users
+```
+
+This will build controller, view and add [built-in CSS](https://github.com/bogdan/datagrid/blob/master/app/assets/stylesheets/datagrid.css.sass). 
 Datagrid includes helpers and form builder for easy front end generation.
 If you need to build full featured custom GUI you should create your templates manually with the help of [[Columns]] API.
 
