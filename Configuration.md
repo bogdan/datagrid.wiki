@@ -1,7 +1,8 @@
 Datagrid has several configuration options.
 
 Here is API reference and options description: 
-```
+
+``` ruby
 Datagrid.configure do |config|
 
   # Defines date formats that can be used to parse date.
