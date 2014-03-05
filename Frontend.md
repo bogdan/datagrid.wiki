@@ -23,10 +23,10 @@ map.resources :my_reports, :only => [:index]
 In this case `GET` method should be always used in a form. And controller will look damn simple:
 
 ``` ruby
-class MyReportsController < ApplicationController
+class ModelsController < ApplicationController
   def index
-    @report = MyReport.new(params[:my_report])
-    @assets = @report.assets.page(params[:page]) # See pagination section
+    @grid = ModelsGrid.new(params[:my_report])
+    @assets = @grid.assets.page(params[:page]) # See pagination section
   end
 end
 ```
