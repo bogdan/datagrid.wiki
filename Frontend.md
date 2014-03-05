@@ -180,7 +180,7 @@ class UsersController < ApplicationController
 end
 ```
 
-Now the only thing left if place the button in the interface like:
+Now place the button in the interface like:
 
 ``` ruby
 link_to "Get CSV", url_for(format: 'csv')
