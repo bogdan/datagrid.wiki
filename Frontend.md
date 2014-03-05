@@ -155,6 +155,37 @@ app/views/datagrid
 
 Now You are able to customize whatever You want.
 
+## CSV export
+
+
+In order to support it extend your controller to handle csv response format:
+
+``` ruby
+class UsersController < ApplicationController
+ 
+  def index
+    @grid = UsersGrid.new(params[:users_grid])
+    respond_to do |f|
+      f.html do
+        @assets = @grid.assets.page(params[:page])
+      end
+      f.csv do
+        send_data @grid.to_csv, 
+          type: "text/csv", 
+          disposition: 'inline', 
+          filename: "grid-#{Time.now.to_s}.csv"
+      end
+    end
+  end
+end
+```
+
+Now the only thing left if place the button in the interface like:
+
+``` ruby
+link_to "Get CSV", url_for(format: 'csv')
+```
+
 ## Localization
 
 Here are all datagrid custom localization keys that you can overwrite at application level:
