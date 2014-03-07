@@ -264,6 +264,8 @@ This allows to determine how a column should be selected. Right now it only supp
 If specified, it will add the string to the select. This is useful for data aggregation or to make transformations of the data directly in the database.
 
 ``` ruby
-column(:count_of_users, 'count(user_id) as count_of_users')
-column(:uppercase_name, 'upper(name) as uppercase_name')
+column(:count_of_users, 'count(user_id)')
+column(:uppercase_name, 'upper(name)')
 ```
+
+Note, that you should never specify the AS part, since it's added automatically.
