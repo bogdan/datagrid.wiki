@@ -213,6 +213,14 @@ grid.data # => [ ["Id", "Name", "Category", "Number of posts],
           #      [2, "Dominic Coryell", "manager", 3] ]
 ```
 
+### If and Unless options (version >= 1.1.0)
+
+You can specify `:if` and `:unless` options to a column, to determine if the column should be shown or not. If a symbol is given, it will call that method on the grid, if a proc is given, it will be called with the grid as an argument.
+
+Example:
+``` ruby
+column(:name, :if => :show_name?, :unless => proc {|grid| !grid.show_name? })
+```
 
 ### Frontend (version >= 1.0)
 
@@ -249,3 +257,13 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
+
+## Columns selection (version >= 1.1.0)
+
+This allows to determine how a column should be selected. Right now it only supports ActiveRecord.
+If specified, it will add the string to the select. This is useful for data aggregation or to make transformations of the data directly in the database.
+
+``` ruby
+column(:count_of_users, 'count(user_id) as count_of_users')
+column(:uppercase_name, 'upper(name) as uppercase_name')
+```
