@@ -39,11 +39,16 @@ In order to create grid that display all users:
 ## Column value
 
 Column value can be defined by passing a block to <tt>Datagrid.column</tt> method.
+
+### Default
+
 If no block given column it is generated automatically by sending column name method to model.
 
 ``` ruby
   column(:name) # => asset.name
 ```
+
+### With Block
 
 The block could have no arguments(<tt>instance_eval</tt> for each asset will be used). 
 
@@ -84,6 +89,19 @@ class MerchantsGrid
   end
 end
 ```
+
+
+### Using database expression (version >= 1.1.0)
+
+This allows to determine how a column should be selected. Right now it only supports ActiveRecord.
+If specified, it will add the string to the select. This is useful for data aggregation or to make transformations of the data directly in the database.
+
+``` ruby
+column(:count_of_users, 'count(user_id)')
+column(:uppercase_name, 'upper(name)')
+```
+
+Note, that you should never specify the AS part, since it's added automatically.
 
 ### HTML Columns (version >= 0.9.1)
 
@@ -257,15 +275,3 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
-
-## Columns selection (version >= 1.1.0)
-
-This allows to determine how a column should be selected. Right now it only supports ActiveRecord.
-If specified, it will add the string to the select. This is useful for data aggregation or to make transformations of the data directly in the database.
-
-``` ruby
-column(:count_of_users, 'count(user_id)')
-column(:uppercase_name, 'upper(name)')
-```
-
-Note, that you should never specify the AS part, since it's added automatically.
