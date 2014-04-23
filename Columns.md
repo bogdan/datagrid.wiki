@@ -237,7 +237,9 @@ You can specify `:if` and `:unless` options to a column, to determine if the col
 
 Example:
 ``` ruby
-column(:name, :if => :show_name?, :unless => proc {|grid| !grid.show_name? })
+column(:name, :if => :show_name?)
+#equivalent:
+column(:name, :unless => proc {|grid| !grid.show_name? })
 ```
 
 ### Frontend (version >= 1.0)
