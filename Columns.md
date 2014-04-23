@@ -209,7 +209,7 @@ When you specify at least one `mandatory` column in a grid the column visibility
 
 Example:
 
-```
+``` ruby
 class Grid
   include Datagrid
   scope { User }
