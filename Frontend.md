@@ -46,30 +46,21 @@ Use datagrid built-in partial:
 
 ### Advanced method
 
-In order to create a form you can use all set of rails built-in tools:
+In order to create a form you can use all set of rails built-in tools.
+In addition Datagrid provides you magic helper to generate input/select for corresponding filter type:
 
 (haml for readability)
+
 
 ``` haml
 - form_for UserGrid.new, :html => {:method => :get} do |form|
   %div
-    = f.label :name
-    = f.text_field :name
+    = f.datagrid_label :name
+    = f.datagrid_filter :name        # => <input name="grid[name]" type="text"/>
 
-```
-
-
-In addition Datagrid provides you magic helper to generate input/select for corresponding filter type:
-
-``` haml
-%div
-  = f.datagrid_label :name
-  = f.datagrid_filter :name        # => <input name="grid[name]" type="text"/>
-
-%div
-  = f.datagrid_label :category_id
-  = f.datagrid_filter :category_id # => <select name="grid[category_id]">....</select>
-
+  %div
+    = f.datagrid_label :category_id
+    = f.datagrid_filter :category_id # => <select name="grid[category_id]">....</select>
 ```
 
 The easiest way to create a report form:
@@ -82,6 +73,17 @@ The easiest way to create a report form:
       = f.datagrid_filter filter
   = f.submit
 ```
+
+
+If `datagrid_filter` doesn't provide enough flexibility, default rails helpers can do the job:
+
+``` haml
+  %div
+    = f.label :name
+    = f.text_field :name
+
+```
+
 
 See also localization section of [[Filters]]
 
