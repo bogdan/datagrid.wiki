@@ -14,10 +14,10 @@ If you need to build full featured custom GUI you should create your templates m
 
 ## Controller and Routing
 
-Grids in most cases are not resources and in most cases you need only one action to handle creating, display and editing report:
+Grids in most cases implement `index` of a Rails REST resources. It is the only one action you need to display grid:
 
 ``` ruby
-map.resources :my_reports, :only => [:index]
+resources :models, :only => [:index]
 ```
 
 In this case `GET` method should be always used in a form. And controller will look damn simple:
