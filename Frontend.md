@@ -53,7 +53,7 @@ In addition Datagrid provides you magic helper to generate input/select for corr
 
 
 ``` haml
-- form_for UserGrid.new, :html => {:method => :get} do |form|
+- form_for UserGrid.new, :method => :get do |form|
   %div
     = f.datagrid_label :name
     = f.datagrid_filter :name        # => <input name="grid[name]" type="text"/>
@@ -66,7 +66,7 @@ In addition Datagrid provides you magic helper to generate input/select for corr
 The easiest way to create a report form:
 
 ``` haml
-- form_for @report, :html => {:method => :get} do |f|
+- form_for @report, :method => :get do |f|
   - @report.filters.each do |filter|
     %div
       = f.datagrid_label filter
