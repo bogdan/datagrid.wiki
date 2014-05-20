@@ -91,7 +91,7 @@ There is additional <tt>:checkboxes</tt>. If <tt>true</tt> `datagrid_filter` wil
 
 ``` ruby
 # Static select option
-filter(:user_type, :enum, select => ['Admin', 'Customer', 'Manager'])
+filter(:user_type, :enum, :select => ['Admin', 'Customer', 'Manager'])
 # Dynamic select option
 filter(:category_id, :enum, :select => proc { Category.all.map {|c| [c.name, c.id] }}, :multiple => true)
 
