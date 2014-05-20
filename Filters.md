@@ -90,11 +90,23 @@ Has required option <tt>:select</tt> - collection of values to match against.
 There is additional <tt>:checkboxes</tt>. If <tt>true</tt> `datagrid_filter` will render checkboxes for each option instead of multi-select. This options implies `:multiple` option automatically set to true.
 
 ``` ruby
-# Enumeration filter allows to pick up multiple categories to filter
-# Note that select option value is wrapped with proc to let datagrid  
-# all current categories available in database.
+# Static select option
+filter(:user_type, :enum, select => ['Admin', 'Customer', 'Manager'])
+# Dynamic select option
 filter(:category_id, :enum, :select => proc { Category.all.map {|c| [c.name, c.id] }}, :multiple => true)
+
+# Advanced cases
+filter(:genre, :enum, :select => ['Sci-fi', 'Fantasy'])
+filter(:author, :enum, :select => :available_authors)
+
+def available_authors
+  Author.writes_in_genre(genre).map {|a| [a.name, a.id]}
+end
 ```
+
+__IMPORTANT:__ Always wrap dynamic `:select` option with proc, so that datagrid fetch it from database each time when it renders the form.
+
+
 
 ### Boolean
 
