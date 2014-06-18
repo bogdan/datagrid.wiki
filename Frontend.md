@@ -25,8 +25,9 @@ In this case `GET` method should be always used in a form. And controller will l
 ``` ruby
 class ModelsController < ApplicationController
   def index
-    @grid = ModelsGrid.new(params[:my_report])
-    @assets = @grid.assets.page(params[:page]) # See pagination section
+    @grid = ModelsGrid.new(params[:my_report]) do |scope|
+      scope.page(params[:page]) # See pagination section
+    end
   end
 end
 ```
@@ -94,9 +95,9 @@ There is a simple helper set of helpers that allows you display report.
 The most common way of doing it is (require any pagination gem, [will\_paginate](https://github.com/mislav/will_paginate) gem is used as an example):
 
 ``` haml
-%div== Total #{@assets.total}
-= datagrid_table(@report, @assets)
-= will_paginate @assets
+%div== Total #{@grid.assets.total}
+= datagrid_table(@report)
+= will_paginate @report.assets
 ```
 
 Supported options:
@@ -121,19 +122,18 @@ It has only one pagination-sensitive helper: `datagrid_table`.
 In order to avoid pagination dependency, do the following in your controllers:
 
 ``` ruby
-@grid = MyGrid.new(params[:grid])
-# WillPaginate
-@assets = @grid.assets.paginate(:page => params[:page], :per_page => 20)
-# Kaminari
-@assets = @grid.assets.page(params[:page]).per(10)
-# OMG paginate
-@assets = @grid.assets.paginate_to_the_max
+@grid = MyGrid.new(params[:grid]) do |scope|
+  # Kaminari
+  scope.page(params[:page]).per(10)
+  # WillPaginate
+  scope.page(params[:page]).per_page(10)
+end
 ```
 
 And then render paginated collection:
 
 ``` erb
-<%= datagrid_table(@grid, @assets, options) %>
+<%= datagrid_table(@grid, options) %>
 ```
 
 ## Modifying built-in partials
