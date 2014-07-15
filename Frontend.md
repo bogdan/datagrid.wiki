@@ -136,9 +136,33 @@ And then render paginated collection:
 <%= datagrid_table(@grid, options) %>
 ```
 
+### Custom table layout
+
+You are able to build table almost from scratch using the instance API of Datagrid object like: 
+
+``` ruby
+grid.columns # => Array of columns
+grid.row_for(model) # => Array of column values for given object
+grid.scope # => Scope defined in grid
+grid.hash_for(model) # => Hash with column names as keys and column values for given model as values
+```
+
+More info here: http://rubydoc.info/gems/datagrid/Datagrid/Columns/InstanceMethods
+
+Additional Frontend helpers are also available:
+
+``` ruby
+datagrid_header(grid) # Renders HTML table header for given grid instance using columns defined in it.
+datagrid_order_for(grid, column_name) # Renders ordering controls for the given column name.
+datagrid_row(grid, asset) # Provides access to datagrid columns data.
+datagrid_rows(grid, assets) # Renders HTML table rows using given grid definition using columns defined in it.
+```
+
+More info here: http://rubydoc.info/gems/datagrid/Datagrid/Helper
+
 ## Modifying built-in partials
 
-If You need serious customization of datagrid helpers and all customization options doesn't help, you can customize datagrid internal views by running:
+If You need serious customisation of datagrid helpers and all customisation options doesn't help, you can customise datagrid internal views by running:
 
 ``` sh
 rake datagrid:copy_partials
