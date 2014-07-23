@@ -40,15 +40,13 @@ In order to create grid that display all users:
 
 Column value can be defined by passing a block to <tt>Datagrid.column</tt> method.
 
-### Default
+### Basic column value
 
 If no block given column it is generated automatically by sending column name method to model.
 
 ``` ruby
   column(:name) # => asset.name
 ```
-
-### With Block
 
 The block could have no arguments(<tt>instance_eval</tt> for each asset will be used). 
 
@@ -62,6 +60,7 @@ If you don't like <tt>instance_eval</tt> you can use asset as first argument:
   column(:completed) { |asset| asset.completed? }
 ```
 
+### Advanced column value
 
 For the most complicated columns you can also pass datagrid object itself:
 
@@ -75,7 +74,7 @@ For the most complicated columns you can also pass datagrid object itself:
   end
 ```
 
-Even more advanced example (version >= 0.9.3):
+Another advanced use case (version >= 0.9.3):
 
 ``` ruby
 class MerchantsGrid
@@ -90,6 +89,19 @@ class MerchantsGrid
 end
 ```
 
+Sometimes you can even combine previously defined columns into new ones:
+
+``` ruby
+column(:total_sales) do |merchant|
+  merchant.purchases.sum(:subtotal)
+end
+column(:number_of_sales) do |merchant|
+  merchant.purchases.count
+end
+column(:average_order_value) do |_, _, row|
+  row.total_sales / row.number_of_sales
+end
+```
 
 ### Using database expression (version >= 1.1.0)
 
@@ -129,6 +141,22 @@ column(:actions, :html => true) { |asset| render :partial => "admin/assets/actio
 column(:id, :html => false)
 ```
 
+### Column Value cache (>= 1.3.0)
+
+You can enable grid level cache for column values:
+
+``` ruby
+self.cached = true
+```
+
+In this way column values will be cached based on models primary keys
+You can define other cache key when model don't have primary key:
+
+``` ruby
+self.cached = proc {|model| model.identifier }
+```
+
+It is also helpful when aggregation queries are made.
 
 ## Ordering
 
