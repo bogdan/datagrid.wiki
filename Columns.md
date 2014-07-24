@@ -268,6 +268,13 @@ Example:
 column(:name, :if => :show_name?)
 #equivalent:
 column(:name, :unless => proc {|grid| !grid.show_name? })
+# More realistic
+filter(:category) do |value|
+  where("category like '%#{value}%'")
+end
+column(:exactly_match_category, :if => proc {|grid| grid.category.present?}) do |model, grid|
+  model.category == grid.category
+end
 ```
 
 ### Frontend (version >= 1.0)
