@@ -87,7 +87,6 @@ filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_da
 <tt>:enum</tt> - designed to be collection select. Has additional options for easy form generation:
 
 * <tt>:select</tt> - __required__ collection of values to match against
-:include_blank - 
 
 * `:include_blank` - set to true or a prompt string if the first option element of the select element is a blank. Default: `true`. Ex: `"--- Select ---"`
 
