@@ -84,8 +84,14 @@ filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_da
 
 ### Enumerable 
 
-<tt>:enum</tt> - designed to be collection select. Additional options for easy form generation:
-Has required option <tt>:select</tt> - collection of values to match against.
+<tt>:enum</tt> - designed to be collection select. Has additional options for easy form generation:
+
+* <tt>:select</tt> - __required__ collection of values to match against
+:include_blank - 
+
+* `:include_blank` - set to true or a prompt string if the first option element of the select element is a blank. Default: `true`. Ex: `"--- Select ---"`
+
+* `:prompt` - set to true or a prompt string. When the select element doesn't have a value yet, this prepends an option with a generic prompt – `"Please select"` – or the given prompt string.
 
 There is additional <tt>:checkboxes</tt>. If <tt>true</tt> `datagrid_filter` will render checkboxes for each option instead of multi-select. This options implies `:multiple` option automatically set to true.
 
