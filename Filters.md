@@ -92,7 +92,7 @@ filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_da
 
 * `:prompt` - set to true or a prompt string. When the select element doesn't have a value yet, this prepends an option with a generic prompt – `"Please select"` – or the given prompt string.
 
-There is additional <tt>:checkboxes</tt>. If <tt>true</tt> `datagrid_filter` will render checkboxes for each option instead of multi-select. This options implies `:multiple` option automatically set to true.
+* <tt>:checkboxes</tt> - when `true` `datagrid_filter` will render checkboxes for each option instead of multi-select. This options implies `:multiple` option automatically set to true.
 
 ``` ruby
 # Static select option
