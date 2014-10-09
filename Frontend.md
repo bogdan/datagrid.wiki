@@ -32,6 +32,18 @@ class ModelsController < ApplicationController
 end
 ```
 
+To pass an object to the `Grid` instance, simply merge it to the `params` hash on initialization:
+
+    grid = TheGrid.new(params[:the_grid].merge(current_user: current_user))
+
+You can then access it in the `Grid` object by declaring the corresponding getter
+
+    def TheGrid
+       ...
+       attr_accessor :current_user
+       ...
+    end
+
 ## Form builder
 
 
