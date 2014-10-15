@@ -224,6 +224,38 @@ Now place the button in the interface like:
 link_to "Get CSV", url_for(format: 'csv')
 ```
 
+## Custom Options
+
+You are able to add a custom options to Datagrid columns and filters and implement their support on frontend.
+For example: Columns need to have `description` beside `header` that only appears on mouse over on column header.
+
+``` ruby
+column(
+  :aov, header: 'AOV', 
+  description: 'Average order value: sum of orders subtotal divided by their count'
+) do |category|
+  category.orders.sum(:subtotal) / category.orders.count
+end
+```
+
+`:description` is not a built in option of Datagrid, but it can be your own. In order to implement it modify the column header partial `app/views/datagrid/_header.html.erb` to use it:
+
+``` diff
+ %tr
+   - grid.html_columns(*options[:columns]).each do |column|
+     %th{class: datagrid_column_classes(grid, column)}
+       = column.header
++      - if column.options[:description]
++        %a{data: {toggle: 'tooltip', title: column.options[:description]}}
++          %i.icon-question-sign
+       - if column.order && options[:order]
+         = datagrid_order_for(grid, column, options)
+```
+
+In this description tooltip will work with UI you want and your favourite JavaScript library.
+
+Same technique can be applied to filters by calling `filter.options` in corresponding partials.
+
 ## Localization
 
 Here are all datagrid custom localization keys that you can overwrite at application level:
