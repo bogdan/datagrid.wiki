@@ -296,10 +296,11 @@ More live example:
 class CampaignsGrid
   scope { Campaign }
 
-  filter(:account_id)
+  filter(:account_id, :integer)
   
   def account
     Account.find(account_id)
+  end
 
   dynamic do 
     account.sales_categories.each do |category|
