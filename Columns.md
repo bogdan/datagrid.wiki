@@ -290,8 +290,9 @@ end
 
 In this example `extra_data` column will not be defined for any other `MyGrid` instance in a project. Only for current instance stored in `grid` local variable.
 
-More live example
+More live example:
 
+``` ruby
 class CampaignsGrid
   scope { Campaign }
 
