@@ -277,6 +277,40 @@ column(:exactly_match_category, :if => proc {|grid| grid.category.present?}) do 
 end
 ```
 
+### Dynamic Columns
+
+In some cases you can not define columns at class level. So you can define columns on instance level
+
+``` ruby
+grid = MyGrid.new
+grid.column(:extra_data) do |model|
+  model.extra_data
+end
+```
+
+In this example `extra_data` column will not be defined for any other `MyGrid` instance in a project. Only for current instance stored in `grid` local variable.
+
+More live example
+
+class CampaignsGrid
+  scope { Campaign }
+
+  filter(:account_id)
+  
+  def account
+    Account.find(account_id)
+
+  dynamic do 
+    account.sales_categories.each do |category|
+      column(:"sales_in_#{category.name}") do |campaign|
+        campaign.sales.where(category_id: category.id).sum(:subtotal)
+      end
+    end
+  end
+end
+```
+
+
 ### Frontend (version >= 1.0)
 
 Column selection can be available as `select[multiple]` or several `input[type=checkbox]` in datagrid form. 
