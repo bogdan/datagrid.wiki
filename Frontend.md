@@ -206,7 +206,7 @@ class UsersController < ApplicationController
     @grid = UsersGrid.new(params[:users_grid])
     respond_to do |f|
       f.html do
-        @assets = @grid.assets.page(params[:page])
+        @grid.scope {|scope| scope.page(params[:page]) }
       end
       f.csv do
         send_data @grid.to_csv, 
