@@ -134,9 +134,13 @@ While in CSV (or any other non-HTML representation) it won't be wrapped with `<s
 You can specify if given column should only appear in html view (via the :html option) :
 
 ``` ruby
-column(:completed, :html => true) { |asset| asset.completed? ? image_tag("green.gif") : image_tag("red.gif") }
+column(:completed, :html => true) do |asset| 
+  asset.completed? ? image_tag("green.gif") : image_tag("red.gif")
+end
 # or do it in partial
-column(:actions, :html => true) { |asset| render :partial => "admin/assets/actions", :object => asset }
+column(:actions, :html => true) do |asset|
+  render :partial => "admin/assets/actions", :object => asset
+end
 # if you want to hide a column only from html view and have it only in csv export.
 column(:id, :html => false)
 ```
