@@ -162,7 +162,7 @@ UsersGrid.new(:condition1 => [:name, "=~", "John"], :condition2 => [:posts_count
 UsersGrid.assets # SELECT * FROM users WHERE name like '%John%' and posts_count >= 1
 ```
 
-This filter supports 
+Operations display signs can be changed using [Localization file](https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml).
 
 Options:
 
