@@ -162,6 +162,11 @@ UsersGrid.new(:condition1 => [:name, "=~", "John"], :condition2 => [:posts_count
 UsersGrid.assets # SELECT * FROM users WHERE name like '%John%' and posts_count >= 1
 ```
 
+This filter supports 
+
+Options:
+
+* `:operations` - list of operations that should be available. With this option you can add your own operations and write an implementation on how to handle them in filter block argument. Default: `['=', '=~', '>=', '<=']`.
 
 ## Filter options
 
