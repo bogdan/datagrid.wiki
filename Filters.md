@@ -166,7 +166,10 @@ This filter supports
 
 Options:
 
-* `:operations` - list of operations that should be available. With this option you can add your own operations and write an implementation on how to handle them in filter block argument. Default: `['=', '=~', '>=', '<=']`.
+* `:operations` - (version >= 1.3.5) list of operations that should be available. With this option you can add your own operations and write an implementation on how to handle them in filter block argument. Default: `['=', '=~', '>=', '<=']`.
+* `:select` - a list of fields that is available for selection. Fields can be given as array of column-label pair.
+Example: `[['Id', :id], ['Name', :name], ['Content', :body]]`
+
 
 ## Filter options
 
