@@ -224,7 +224,7 @@ app/views/datagrid
 
 Now You are able to customize whatever You want.
 
-## Custom Options
+### Custom Options
 
 You are able to add a custom options to Datagrid columns and filters and implement their support on frontend.
 For example: Columns need to have `description` beside `header` that only appears on mouse over on column header.
@@ -255,6 +255,37 @@ end
 In this description tooltip will work with UI you want and your favourite JavaScript library.
 
 Same technique can be applied to filters by calling `filter.options` in corresponding partials.
+
+### Highlight rows
+
+If you would like to attach a different html class to each row making it stylable with CSS, you add it this configuration option by modifying built-in partial `_row.html.erb`:
+
+``` diff
+-<tr class="<%= options[:cycle] && cycle(*options[:cycle]) %>">
++<tr class="<%= options[:cycle] && cycle(*options[:cycle]) %> <%= grid.respond_to?(:column_class) ? grid.column_class(asset) : "" %>">
+   <% grid.html_columns(*options[:columns]).each do |column| %>
+     <td class="<%= datagrid_column_classes(grid, column) %>"><%= datagrid_value(grid, column, asset) %></td>
+   <% end %>
+```
+
+It will make it possible to define column HTML class in each grid like this:
+
+``` ruby
+
+``` ruby
+class IssuesGrid
+  include Datagrid
+  scope { Issue }
+
+  def column_class(issue)
+    case issue.status
+    when "fixed" then "green"
+    when "rejected" then "red"
+    else "blue"
+    end
+  end
+end
+```
 
 ## Localization
 
