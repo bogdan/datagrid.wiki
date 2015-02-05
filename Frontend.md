@@ -271,8 +271,6 @@ If you would like to attach a different html class to each row making it stylabl
 It will make it possible to define column HTML class in each grid like this:
 
 ``` ruby
-
-``` ruby
 class IssuesGrid
   include Datagrid
   scope { Issue }
