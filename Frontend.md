@@ -172,30 +172,7 @@ datagrid_rows(grid, assets) # Renders HTML table rows using given grid definitio
 
 More info here: http://rubydoc.info/gems/datagrid/Datagrid/Helper
 
-## Modifying built-in partials
-
-If You need serious customisation of datagrid helpers and all customisation options doesn't help, you can customise datagrid internal views by running:
-
-``` sh
-rake datagrid:copy_partials
-```
-
-This will create the following files in your rails root directory:
-
-```
-app/views/datagrid
-├── _enum_checkboxes.html.erb (version >= 1.3.3)
-├── _form.html.erb (version >= 0.8.2)
-├── _head.html.erb
-├── _order_for.html.erb
-├── _row.html.erb
-└── _table.html.erb
-```
-
-Now You are able to customize whatever You want.
-
 ## CSV export
-
 
 In order to support it extend your controller to handle csv response format:
 
@@ -224,6 +201,28 @@ Now place the button in the interface like:
 ``` ruby
 link_to "Get CSV", url_for(format: 'csv')
 ```
+
+## Modifying built-in partials
+
+If You need serious customisation of datagrid helpers and all customisation options doesn't help, you can customise datagrid internal views by running:
+
+``` sh
+rake datagrid:copy_partials
+```
+
+This will create the following files in your rails root directory:
+
+```
+app/views/datagrid
+├── _enum_checkboxes.html.erb (version >= 1.3.3)
+├── _form.html.erb (version >= 0.8.2)
+├── _head.html.erb
+├── _order_for.html.erb
+├── _row.html.erb
+└── _table.html.erb
+```
+
+Now You are able to customize whatever You want.
 
 ## Custom Options
 
