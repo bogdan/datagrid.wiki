@@ -188,7 +188,7 @@ column(:title, :order => false)
 # Allows to join specified table only when order is enabled
 # for performance
 column(:profile_updated_at, :order => proc { |scope|
-  scope.join(:profile).order("profiles.updated_at")
+  scope.joins(:profile).order("profiles.updated_at")
 }) do |model|
   model.profile.updated_at.to_date
 end 
