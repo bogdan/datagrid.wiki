@@ -179,7 +179,7 @@ Options that could be passed to any filter type:
 * <tt>:header</tt> - human readable name of the filter. Default: generated from the filter name.
 
 ``` ruby
-filter(:id, :interger, :header => "Identifier")
+filter(:id, :integer, :header => "Identifier")
 ```
 
 * <tt>:default</tt> - default value of the filter. Default: nil.
