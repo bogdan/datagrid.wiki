@@ -2,7 +2,7 @@ Datagrid provides you a table like structure with data:
 
 
 ``` ruby
-report = MyGrid.new(
+report = MyGrid.new
 
 report.header # => ["Group", "Name", "Activated"]
 report.rows   # => [
