@@ -213,11 +213,12 @@ rake datagrid:copy_partials
 This will create the following files in your rails root directory:
 
 ```
-app/views/datagrid
-├── _enum_checkboxes.html.erb (version >= 1.3.3)
-├── _form.html.erb (version >= 0.8.2)
+app/views/datagrid/
+├── _enum_checkboxes.html.erb
+├── _form.html.erb
 ├── _head.html.erb
 ├── _order_for.html.erb
+├── _range_filter.html.erb
 ├── _row.html.erb
 └── _table.html.erb
 ```
