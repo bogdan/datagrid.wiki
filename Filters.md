@@ -72,7 +72,8 @@ The following filter types are supported:
 
 ### Date 
 
-<tt>:date</tt> - converts value to date using date parser
+<tt>:date</tt> - converts value to date using date parser.
+
 Has option <tt>:range</tt> - allows filter to accept a date range(version >= 0.7.0).
 You are able to customize a date format. See [[Configuration]] for more info (version >= 0.8.2)
 
@@ -85,7 +86,8 @@ filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_da
 
 ### Datetime 
 
-<tt>:datetime</tt> - converts value to timestamp using time parser
+<tt>:datetime</tt> - converts value to timestamp using time parser.
+
 Has option <tt>:range</tt> - allows filter to accept a time range.
 You are able to customize a datetime format. See [[Configuration]] for more info
 
