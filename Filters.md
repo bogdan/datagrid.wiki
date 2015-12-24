@@ -86,12 +86,12 @@ filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_da
 ### Datetime 
 
 <tt>:datetime</tt> - converts value to timestamp using time parser
-Has option <tt>:range</tt> - allows filter to accept a date range.
+Has option <tt>:range</tt> - allows filter to accept a time range.
 You are able to customize a datetime format. See [[Configuration]] for more info
 
 ``` ruby
 # Time range filter defaults to last 24 hours
-# Note that default date range is wrapped with proc to let datagrid recalculate it 
+# Note that default time range is wrapped with proc to let datagrid recalculate it 
 # every time filter is rendered. 
 filter(:created_at, :datetime, :range => true, :default => proc { [1.hour.ago, Time.now]})
 ```
