@@ -202,6 +202,35 @@ Now place the button in the interface like:
 link_to "Get CSV", url_for(format: 'csv')
 ```
 
+## AJAX
+
+Datagrid provides a trivial way of asyncronous loading of data into datagrid table.
+
+Put the following to your controller:
+
+``` ruby
+if request.xhr?
+  render json: {table: ActionController::Base.helpers.datagrid_table(@grid)}
+end
+```
+
+Modify the form to perform AJAX load submit and data load:
+
+``` haml
+= datagrid_form_for @grid, html: {class: 'js-datagrid-table'}
+
+.js-datagrid-table
+  = datagrid_table @grid
+
+:javascript
+  $('.js-datagrid-table').submit(function(event) {
+    event.preventDefault();
+    $.get($(this).attr("action"), $(this).serialize(), function (data) {
+      $('.js-datagrid-table').html(data.table);
+    });
+  });
+```
+
 ## Modifying built-in partials
 
 If You need serious customisation of datagrid helpers and all customisation options doesn't help, you can customise datagrid internal views by running:
