@@ -217,13 +217,13 @@ end
 Modify the form to perform AJAX load submit and data load:
 
 ``` haml
-= datagrid_form_for @grid, html: {class: 'js-datagrid-table'}
+= datagrid_form_for @grid, html: {class: 'js-datagrid-form'}
 
 .js-datagrid-table
   = datagrid_table @grid
 
 :javascript
-  $('.js-datagrid-table').submit(function(event) {
+  $('.js-datagrid-form').submit(function(event) {
     event.preventDefault();
     $.get($(this).attr("action"), $(this).serialize(), function (data) {
       $('.js-datagrid-table').html(data.table);
