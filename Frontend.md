@@ -210,7 +210,7 @@ Put the following to your controller:
 
 ``` ruby
 if request.xhr?
-  render json: {table: ActionController::Base.helpers.datagrid_table(@grid)}
+  render json: {table: view_context.datagrid_table(@grid)}
 end
 ```
 
@@ -221,7 +221,8 @@ Modify the form to perform AJAX load submit and data load:
 
 .js-datagrid-table
   = datagrid_table @grid
-
+.js-pagination
+  = paginate @grid.assets
 :javascript
   $('.js-datagrid-form').submit(function(event) {
     event.preventDefault();
