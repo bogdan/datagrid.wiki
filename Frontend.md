@@ -199,7 +199,7 @@ end
 Now place the button in the interface like:
 
 ``` ruby
-link_to "Get CSV", url_for(format: 'csv')
+link_to "Get CSV", url_for(format: 'csv', users_grid: params[:users_grid])
 ```
 
 ## AJAX
