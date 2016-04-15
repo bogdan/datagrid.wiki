@@ -293,7 +293,7 @@ If you would like to attach a different html class to each row making it stylabl
 
 ``` diff
 -<tr>
-+<tr class="<%= grid.respond_to?(:column_class) ? grid.column_class(asset) : "" %>">
++<tr class="<%= grid.respond_to?(:row_class) ? grid.row_class(asset) : "" %>">
    <% grid.html_columns(*options[:columns]).each do |column| %>
      <td class="<%= datagrid_column_classes(grid, column) %>"><%= datagrid_value(grid, column, asset) %></td>
    <% end %>
@@ -306,7 +306,7 @@ class IssuesGrid
   include Datagrid
   scope { Issue }
 
-  def column_class(issue)
+  def row_class(issue)
     case issue.status
     when "fixed" then "green"
     when "rejected" then "red"
