@@ -292,8 +292,8 @@ Same technique can be applied to filters by calling `filter.options` in correspo
 If you would like to attach a different html class to each row making it stylable with CSS, you add it this configuration option by modifying built-in partial `_row.html.erb`:
 
 ``` diff
--<tr class="<%= options[:cycle] && cycle(*options[:cycle]) %>">
-+<tr class="<%= options[:cycle] && cycle(*options[:cycle]) %> <%= grid.respond_to?(:column_class) ? grid.column_class(asset) : "" %>">
+-<tr>
++<tr class="<%= grid.respond_to?(:column_class) ? grid.column_class(asset) : "" %>">
    <% grid.html_columns(*options[:columns]).each do |column| %>
      <td class="<%= datagrid_column_classes(grid, column) %>"><%= datagrid_value(grid, column, asset) %></td>
    <% end %>
