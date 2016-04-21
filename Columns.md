@@ -194,7 +194,10 @@ column(:profile_updated_at, :order => proc { |scope|
 end 
 
 # Order by a calculated value
-column(:duration_request, order: "(requests.finnished_at - requests.accepted_at)") do |model|
+column(
+  :duration_request, 
+  order: "(requests.finnished_at - requests.accepted_at)"
+) do |model|
   Time.at(model.finished_request - model.accepted_request).strftime("%H:%M:%S")
 end
 ```
