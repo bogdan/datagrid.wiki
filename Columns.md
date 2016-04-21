@@ -192,6 +192,11 @@ column(:profile_updated_at, :order => proc { |scope|
 }) do |model|
   model.profile.updated_at.to_date
 end 
+
+# Order by a calculated value
+column(:duration_request, order: "(requests.finnished_at - requests.accepted_at)") do |model|
+  Time.at(model.finished_request - model.accepted_request).strftime("%H:%M:%S")
+end
 ```
 
 In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
