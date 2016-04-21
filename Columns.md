@@ -196,9 +196,9 @@ end
 # Order by a calculated value
 column(
   :duration_request, 
-  order: "(requests.finnished_at - requests.accepted_at)"
+  order: "(requests.finished_at - requests.accepted_at)"
 ) do |model|
-  Time.at(model.finished_request - model.accepted_request).strftime("%H:%M:%S")
+  Time.at(model.finished_at - model.accepted_at).strftime("%H:%M:%S")
 end
 ```
 
