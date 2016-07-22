@@ -360,3 +360,20 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
+
+## Decorator
+
+You may use a decorator/presenter/wrapper class around each object from the `scope`.
+Decorator can be defined like this:
+
+``` ruby
+decorate { |user| UserPresenter.new(user) }
+# same as:
+decorate { UserPresenter }
+
+column(:created_at) do |presenter|
+  format(presenter.user.created_at) do
+    presenter.created_at # applies date format through presenter
+  end
+end
+```
