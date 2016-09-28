@@ -388,7 +388,7 @@ column(:coupon_codes, preload: :coupons) do |purchase|
 end
 # Custom scope on preload
 column(:account_name, preload: { |s| s.includes(:account) })
-# Disable Preloading
+# Disable automatic preloading
 column(:group, preload: false)
 ```
 
