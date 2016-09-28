@@ -361,6 +361,37 @@ Also you can use localization file if you have multilanguage application.
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
 
+## Preload (eager loading) of associations
+
+Datagrid tries to be intelligent on preloading:
+
+``` ruby
+User.belongs_to :group
+
+class MyGrid
+  include Datagrid
+  scope { User }
+  column(:group) do |user|
+    user.group.name
+  end
+end
+```
+
+In this case, `Datagrid` will automatically preload `group` association of a `User` because it matches the column name.
+
+You may also specify custom preloading as an option `:preload`:
+
+``` ruby
+# Custom association name
+column(:coupon_codes, preload: :coupons) do |purchase|
+  purchase.coupons.map(&:code).join(", ")
+end
+# Custom scope on preload
+column(:account_name, preload: { |s| s.includes(:account) })
+# Disable Preloading
+column(:group, preload: false)
+```
+
 ## Decorator
 
 You may use a decorator/presenter/wrapper class around each object from the `scope`.
