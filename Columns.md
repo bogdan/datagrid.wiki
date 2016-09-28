@@ -7,7 +7,7 @@ Example:
     include Datagrid
 
     scope do
-      User.order("users.created_at desc").includes(:group)
+      User.order("users.created_at desc").joins(:group)
     end
 
     column(:name)
