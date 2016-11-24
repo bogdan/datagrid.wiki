@@ -289,6 +289,18 @@ column(:exactly_match_category, :if => proc {|grid| grid.category.present?}) do 
 end
 ```
 
+Conditional display of columns based on user login:
+
+```
+class MyGrid
+  scope { }
+  attr_accessor(:current_user)
+  column(:secret_data, if: -> { current_user.admin? })
+end
+
+g = MyGrid.new(params[:my_grid].merge(current_user: current_user)
+g.data
+```
 ### Dynamic Columns
 
 In some cases you can not define columns at class level. So you can define columns on instance level
