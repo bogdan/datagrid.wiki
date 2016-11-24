@@ -276,6 +276,22 @@ grid.data # => [ ["Id", "Name", "Category", "Number of posts],
 You can specify `:if` and `:unless` options to a column, to determine if the column should be shown or not. If a symbol is given, it will call that method on the grid, if a proc is given, it will be called with the grid as an argument.
 
 Example:
+
+Conditional display of columns based on user login:
+
+``` ruby
+class MyGrid
+  scope { }
+  attr_accessor(:current_user)
+  column(:secret_data, if: -> { current_user.admin? })
+end
+
+g = MyGrid.new(params[:my_grid].merge(current_user: current_user)
+g.data
+```
+
+Complex relationship between column display and selected filters:
+
 ``` ruby
 column(:name, :if => :show_name?)
 #equivalent:
@@ -289,18 +305,6 @@ column(:exactly_match_category, :if => proc {|grid| grid.category.present?}) do 
 end
 ```
 
-Conditional display of columns based on user login:
-
-```
-class MyGrid
-  scope { }
-  attr_accessor(:current_user)
-  column(:secret_data, if: -> { current_user.admin? })
-end
-
-g = MyGrid.new(params[:my_grid].merge(current_user: current_user)
-g.data
-```
 ### Dynamic Columns
 
 In some cases you can not define columns at class level. So you can define columns on instance level
