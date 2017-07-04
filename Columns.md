@@ -408,6 +408,8 @@ column(:account_name, preload: { |s| s.includes(:account) })
 column(:group, preload: false)
 ```
 
+This is very useful strategy to specify preloading for each individual columns when columns visibility settings are used and they are not displayed all the time. It will tell datagrid to only preload specific column association when it is visible.
+
 ## Decorator
 
 You may use a decorator/presenter/wrapper class around each object from the `scope`.
