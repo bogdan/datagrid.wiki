@@ -230,3 +230,10 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize filter <tt>:group_name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.filters.group_name</tt>
+
+The other way is by use Proc or any callable object as value to `:header` parameter if you use Datagrid gem 1.4.2+ version
+Example: 
+
+```ruby
+filter(:created_at, :date, :header => proc { I18n.t("creation_date") } )
+```
