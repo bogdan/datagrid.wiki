@@ -17,7 +17,7 @@ Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord),
 You can set scope at instance level (version >= 0.9.2):
 
 ``` ruby
-grid = ProjectsGrid.new(params[:my_grid]) do |scope|
+grid = ProjectsGrid.new(grid_params) do |scope|
   scope.where(:owner_id => current_user.id)
 end
 
