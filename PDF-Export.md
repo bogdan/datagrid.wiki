@@ -40,7 +40,6 @@ It's best to have a base report class. I put the PDF classes under `/app/prawn`.
 class PdfReport < Prawn::Document
   TABLE_ROW_COLORS = ["FFFFFF","DDDDDD"]
   TABLE_FONT_SIZE = 9
-  TABLE_BORDER_STYLE = :grid
 
   def initialize(default_prawn_options={})
     super(default_prawn_options)
@@ -57,8 +56,6 @@ Then create your custom report class:
 
 ```ruby
 class IdentitiesPdfReport < PdfReport
-  TABLE_WIDTHS = [20, 100, 30, 60]
-
   def initialize(title, header=[], rows=[])
     super()
     @header = header
