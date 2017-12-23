@@ -23,7 +23,7 @@ Easy way (using ruport):
 require 'ruport' # gem install ruport
 
 f = File.new("report.pdf", "w") 
-f.write Ruport::Data::Table(:column_names =>report.header, :data => report.rows).to_pdf
+f.write Ruport::Data::Table.new(:column_names =>report.header, :data => report.rows).to_pdf
 f.close
 ```
 
