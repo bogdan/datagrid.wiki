@@ -30,15 +30,14 @@ f.close
 ## Using PrawnPDF
 Ruport doesn't really work with Ruby 1.9+ because of some of its PDF dependencies. It turns out PrawnPDF can easily be used to generate a report instead:
 
-```
+```ruby
 gem 'prawn'
 ```
 
 It's best to have a base report class. I put the PDF classes under `/app/prawn`. You'll need to restart your app for the directory to be autoloaded.
 
-```
+```ruby
 class PdfReport < Prawn::Document
-
   TABLE_ROW_COLORS = ["FFFFFF","DDDDDD"]
   TABLE_FONT_SIZE = 9
   TABLE_BORDER_STYLE = :grid
@@ -51,13 +50,12 @@ class PdfReport < Prawn::Document
   def header(title=nil)
     text title, size: 18, style: :bold, align: :center if title
   end
-
 end
 ```
 
 Then create your custom report class:
 
-```
+```ruby
 class IdentitiesPdfReport < PdfReport
   TABLE_WIDTHS = [20, 100, 30, 60]
 
@@ -83,13 +81,12 @@ class IdentitiesPdfReport < PdfReport
         cell_style: { size: TABLE_FONT_SIZE }
     end
   end
-
 end
 ```
 
 Then in your controller:
 
-```
+```ruby
 respond_to do |format|
   format.html
   format.csv do
