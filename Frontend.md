@@ -321,7 +321,7 @@ Modify `_form.html.erb`:
 
 ``` diff
 -      <%= f.datagrid_filter filter %>
-+      <%= f.datagrid_filter filter, placeholder: filter.options[:input_options] %>
++      <%= f.datagrid_filter filter, filter.options[:input_options] %>
 ```
 
 Now you can specify `:input_options` for any filter definition:
