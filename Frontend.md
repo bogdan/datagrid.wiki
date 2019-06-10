@@ -66,7 +66,7 @@ In addition Datagrid provides you magic helper to generate input/select for corr
 
 
 ``` haml
-- form_for UserGrid.new, :method => :get, :url => users_path do |form|
+- form_for UserGrid.new, :method => :get, :url => users_path do |f|
   %div
     = f.datagrid_label :name
     = f.datagrid_filter :name        # => <input name="grid[name]" type="text"/>
