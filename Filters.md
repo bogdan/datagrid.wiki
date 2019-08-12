@@ -47,7 +47,9 @@ filter(:name, :string) { |value| where("name ilike ?", "%#{value}%") }
 filter(:name, :string) { |value, scope| scope.where("name ilike ?", "%#{value}%") }
 # very advanced use case
 filter(:predicate, :enum, :select => ["like", "ilike"], :dummy => true) # version >= 1.0.0
-filter(:name, :string) { |value, scope, grid| scope.where("name #{grid.predicate} ?", "%#{value}%") }
+filter(:name, :string) do |value, scope, grid| 
+  scope.where("name #{grid.predicate} ?", "%#{value}%") 
+end
 ```
 
 ## Filter types
