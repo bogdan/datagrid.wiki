@@ -42,13 +42,14 @@ filter(:name, :string) # { |value| where(:name => value) }
 # alternative default when filter has same name as search scope (version >= 0.6.3)
 filter(:limit, :integer) # { |value| limit(value) } 
 # easy use case:
-filter(:name, :string) { |value| where("name ilike '%#{value}%'") }
+filter(:name, :string) { |value| where("name ilike ?", "%#{value}%") }
 # use case without `instance_eval`
-filter(:name, :string) { |value, scope| scope.where("name ilike '%#{value}%'") }
+filter(:name, :string) { |value, scope| scope.where("name ilike ?", "%#{value}%") }
 # very advanced use case
 filter(:predicate, :enum, :select => ["like", "ilike"], :dummy => true) # version >= 1.0.0
-filter(:name, :string) { |value, scope, grid| scope.where("name #{grid.predicate} '%#{value}%'") }
+filter(:name, :string) { |value, scope, grid| scope.where("name #{grid.predicate} ?", "%#{value}%") }
 ```
+
 ## Filter types
 
 Filter does type conversion automatically.
