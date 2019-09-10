@@ -131,21 +131,29 @@ See also Localization section of [[Columns]]
 
 It has only one pagination-sensitive helper: `datagrid_table`.
 
-In order to avoid pagination dependency, do the following in your controllers:
+In order to add pagination, add the following in your controllers:
 
 ``` ruby
+# Kaminari
 @grid = MyGrid.new(params[:grid]) do |scope|
-  # Kaminari
   scope.page(params[:page]).per(10)
-  # WillPaginate
+end
+# WillPaginate
+@grid = MyGrid.new(params[:grid]) do |scope|
   scope.page(params[:page]).per_page(10)
 end
+# Pagy
+@grid = MyGrid.new(params[:grid])
+@pagy, @records = pagy(@grid.assets)
 ```
 
 And then render paginated collection:
 
 ``` erb
+# WillPaginate, Kaminari
 <%= datagrid_table(@grid, options) %>
+# Pagy
+<%= datagrid_table(@grid, @records, options) %>
 ```
 
 ### Custom table layout
