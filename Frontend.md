@@ -32,17 +32,30 @@ class ModelsController < ApplicationController
 end
 ```
 
-To pass an object to the `Grid` instance, simply merge it to the `params` hash on initialization:
+Additional scoping conditions can be applied in case there is visibility limitation based on current user or any other context:
 
-    grid = TheGrid.new(params[:the_grid].merge(current_user: current_user))
+``` ruby
+ModelsGrid.new(params[:my_report]) do |scope|
+  scope.where(owner_id: current_user.id).page(params[:page])
+end
+```
 
-You can then access it in the `Grid` object by declaring the corresponding getter
+To pass an object to a grid instance, simply define it as accessible attribute:
 
-    def TheGrid
-       ...
-       attr_accessor :current_user
-       ...
-    end
+``` ruby
+class ModelsGrid
+  ...
+  attr_accessor :current_user
+  ...
+end
+```
+
+The attribute will be automatically assigned when you merge it to parameters in constructor:
+
+``` ruby
+ModelsGrid.new(params[:models_grid].merge(current_user: current_user))
+```
+
 
 ## Form builder
 
