@@ -39,14 +39,14 @@ Optionally you can pass a scope as second argument and datagrid object as third 
 ``` ruby
 # this is the default
 filter(:name, :string) # { |value| where(:name => value) }
-# alternative default when filter has same name as search scope (version >= 0.6.3)
+# alternative default when filter has same name as search scope
 filter(:limit, :integer) # { |value| limit(value) } 
 # easy use case:
 filter(:name, :string) { |value| where("name ilike ?", "%#{value}%") }
 # use case without `instance_eval`
 filter(:name, :string) { |value, scope| scope.where("name ilike ?", "%#{value}%") }
 # very advanced use case
-filter(:predicate, :enum, :select => ["like", "ilike"], :dummy => true) # version >= 1.0.0
+filter(:predicate, :enum, :select => ["like", "ilike"], :dummy => true)
 filter(:name, :string) do |value, scope, grid| 
   scope.where("name #{grid.predicate} ?", "%#{value}%") 
 end
@@ -77,8 +77,8 @@ The following filter types are supported:
 
 <tt>:date</tt> - converts value to date using date parser.
 
-Has option <tt>:range</tt> - allows filter to accept a date range(version >= 0.7.0).
-You are able to customize a date format. See [[Configuration]] for more info (version >= 0.8.2)
+Has option <tt>:range</tt> - allows filter to accept a date range.
+You are able to customize a date format. See [[Configuration]] for more info.
 
 ``` ruby
 # Date range filter defaults to last month
@@ -141,7 +141,7 @@ This filter is rarely used due to its restriction of something to be true or fal
 ### Integer
 
 * <tt>:integer</tt> - converts given value to integer.
-  * Has option <tt>:range</tt> - allows filter to accept an integer range (version >= 0.7.0).
+  * Has option <tt>:range</tt> - allows filter to accept an integer range.
 
 ``` ruby
 # Integer range filter defaults to more than one post.
@@ -151,9 +151,9 @@ filter(:posts_count, :integer, :range => true, :default => [1, nil])
 
 ### Float
 
-* <tt>:float</tt> - converts given value to float (version >= 0.6.1).
+* <tt>:float</tt> - converts given value to float.
 
-### Xboolean (version >= 1.0.4)
+### Xboolean
 
 <tt>:xboolean</tt> - subtype of enum filter that provides select of "Yes", "No" and "Any". [Localization example](https://github.com/bogdan/datagrid/blob/master/lib/datagrid/locale/en.yml).
 
@@ -185,7 +185,7 @@ Operations display signs can be changed using [Localization file](https://github
 
 Options:
 
-* `:operations` - (version >= 1.3.5) list of operations that should be available. With this option you can add your own operations and write an implementation on how to handle them in filter block argument. Default: `['=', '=~', '>=', '<=']`.
+* `:operations` - list of operations that should be available. With this option you can add your own operations and write an implementation on how to handle them in filter block argument. Default: `['=', '=~', '>=', '<=']`.
 * `:select` - a list of fields that is available for selection. Fields can be given as array of column-label pair.
 Example: `[['Id', :id], ['Name', :name], ['Content', :body]]`
 
@@ -234,7 +234,7 @@ Also you can use localization file if you have multilanguage application.
 Example: In order to localize filter <tt>:group_name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.filters.group_name</tt>
 
-The other way is by use Proc or any callable object as value to `:header` parameter if you use Datagrid gem 1.4.2+ version
+The other way is by use Proc or any callable object as value to `:header` parameter.
 Example: 
 
 ```ruby
