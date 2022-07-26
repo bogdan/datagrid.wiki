@@ -316,7 +316,12 @@ grid.column(:extra_data) do |model|
 end
 ```
 
-In this example `extra_data` column will not be defined for any other `MyGrid` instance in a project. Only for current instance stored in `grid` local variable.
+In this example `extra_data` column will not be defined for any other `MyGrid` instance in a project. Only for current instance stored in `grid` local variable. 
+
+It can be used for:
+
+* User-based customizations
+* Dynamic columns based data stored in the DB or from third party API 
 
 Same behaviour can be achieved by using `dynamic` inside of grid class. More live example:
 
