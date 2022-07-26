@@ -14,7 +14,7 @@ end
 
 Scope is also used to choose a ORM driver(MongoMapper, Mongoid or ActiveRecord), get wether filters and columns defined below has order.
 
-You can set scope at instance level (version >= 0.9.2):
+You can set scope at instance level:
 
 ``` ruby
 grid = ProjectsGrid.new(grid_params) do |scope|
@@ -31,7 +31,7 @@ Scope can always be retrieved and redefined at instance level:
 grid.scope # => SELECT * FROM projects WHERE projects.user_id = ?
 
 # Reset scope to default class value
-grid.reset_scope # version >= 0.9.3
+grid.reset_scope
 grid.assets # => SELECT * FROM projects
 
 # Overwriting the scope (ignore previously defined)
