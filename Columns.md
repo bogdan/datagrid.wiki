@@ -74,7 +74,7 @@ For the most complicated columns you can also pass datagrid object itself:
   end
 ```
 
-Another advanced use case (version >= 0.9.3):
+Another advanced use case:
 
 ``` ruby
 class MerchantsGrid
@@ -103,7 +103,7 @@ column(:average_order_value) do |_, _, row|
 end
 ```
 
-### Using database expression (version >= 1.1.0)
+### Using database expression
 
 This allows to determine how a column should be selected. Right now it only supports ActiveRecord.
 If specified, it will add the string to the select. This is useful for data aggregation or to make transformations of the data directly in the database.
@@ -115,7 +115,7 @@ column(:uppercase_name, 'upper(name)')
 
 Note, that you should never specify the AS part, since it's added automatically.
 
-### HTML Columns (version >= 0.9.1)
+### HTML Columns
 
 Sometimes you might need a different formatting for column value in CSV and HTML.
 In this case you can use the following construction:
@@ -271,7 +271,7 @@ grid.data # => [ ["Id", "Name", "Category", "Number of posts],
           #      [2, "Dominic Coryell", "manager", 3] ]
 ```
 
-### If and Unless options (version >= 1.1.0)
+### If and Unless options
 
 You can specify `:if` and `:unless` options to a column, to determine if the column should be shown or not. If a symbol is given, it will call that method on the grid, if a proc is given, it will be called with the grid as an argument.
 
@@ -346,7 +346,7 @@ end
 ```
 
 
-### Frontend (version >= 1.0)
+### Frontend
 
 Column selection can be available as `select[multiple]` or several `input[type=checkbox]` in datagrid form. 
 Use `column_names_filter` to reach that behavior.
