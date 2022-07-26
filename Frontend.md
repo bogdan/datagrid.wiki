@@ -60,7 +60,7 @@ ModelsGrid.new(params[:models_grid].merge(current_user: current_user))
 ## Form builder
 
 
-### Basic method (version >= 0.8.2)
+### Basic method
 
 Use datagrid built-in partial:
 
@@ -129,7 +129,7 @@ Supported options:
 
 * `:html` - hash of attributes for `<table>` tag 
 * `:order` - If false do not generate ordering controlls. Default: `true`.
-* `:columns` - Array of column names to display. Used in case when same grid class is used in different places and needs different columns. Default: all defined columns. (version >= 0.6.3)
+* `:columns` - Array of column names to display. Used in case when same grid class is used in different places and needs different columns. Default: all defined columns.
 
 
 
