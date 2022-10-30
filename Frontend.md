@@ -1,6 +1,6 @@
 ## Description
 
-The most easy way to start with datagrid frontend is using the generator.
+The easiest way to start with datagrid frontend is using the generator.
 
 ``` sh
 rails generate datagrid:scaffold <model in plural> # e.g. users
