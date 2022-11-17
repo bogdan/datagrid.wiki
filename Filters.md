@@ -19,6 +19,8 @@ Example:
   end
 ```
 
+**WARNING**: Though it is possible to include `order` in the default scope in a UserGrid class statement (as in the example above), it is usually a bad idea, because it will mess up or practically invalidate all the other user-specified column-based sorting; in the above example, sorting based on `created_at` has always a higher priority than any other user-specified ordering. A much better method to specify the default ordering is specifying an option(s) of `:order` and optionally `:descending` in creating a Datagrid instance, usually in your Controller. The `scope` here should be used exclusively for filtering the contents used for the table, not for sorting/ordering; if no filters are required, you can just write `User.all`.  See [Ordering in Columns wiki](https://github.com/bogdan/datagrid/wiki/Columns#user-content-ordering) for detail on how to specify the default ordering (it is a slightly obscured place...).
+
 Each filter becomes grid attribute.
 In order to create grid that display all users with name 'John' that have more than zero posts:
 
