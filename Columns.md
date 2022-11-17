@@ -211,6 +211,12 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
 
+**Tip**: To combine `:order` optional arguments with the standard filtering parameter, you must specify all the parameters as either a single Hash or (Ruby-2 style) multiple optional arguments with no main argument. Example:
+
+``` ruby
+  UserGrid.new(order: :group, **(params.fetch(:users_grid, {}).permit!)).assets
+```
+
 ## Default column options
 
 You can specify default options for entire grid by using `default_column_options` accessor methods.
@@ -307,7 +313,7 @@ end
 
 ### Dynamic Columns
 
-In some cases you can not define columns at class level. So you can define columns on instance level
+In some cases you cannot define columns at class level. So you can define columns on instance level
 
 ``` ruby
 grid = MyGrid.new
@@ -381,6 +387,27 @@ Also you can use localization file if you have multilanguage application.
 
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
+
+**Tip**: For internationalization (i18n), it is safer to give a callable object (typically `Proc`) to the `:header` optional argument like: `:header => Proc.new{I18n.t("activated")}`. Otherwise, the caching mechanism may mess it up. See also [Localization for Filters](https://github.com/bogdan/datagrid/wiki/Filters#user-content-localization).
+
+## Styling
+
+`column` accepts a `class` optional argument, taking either String or an Array of Strings. It is added to the HTML `class` attribute of *both* `<th>` and (every) `<td>` of the generated table.
+
+``` ruby
+column(:active, :class => ["my-css1", "my-css2"])
+```
+
+generates an HTML like
+
+```html
+<th class="active my-css1 my-css2">Active
+  <div class="order"> [...] </div></th>
+<!-- -->
+<td class="active my-css1 my-css2">.....</td>
+```
+
+where the (String-converted) first argument of `column` is used as the default HTML class attribute.
 
 ## Preload (eager loading) of associations
 
