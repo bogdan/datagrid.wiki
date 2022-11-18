@@ -202,7 +202,7 @@ column(
 end
 ```
 
-In order to specify order the following attributes are used for <tt>Datagrid</tt> instance:
+In order to specify order, the following attributes are used for <tt>Datagrid</tt> instance:
 
 * <tt>:order</tt> - column name to sort with as <tt>Symbol</tt>. Default: nil.
 * <tt>:descending</tt> - if true descending suffix is added to specified order. Default: false.
@@ -211,10 +211,24 @@ In order to specify order the following attributes are used for <tt>Datagrid</tt
   UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
 ```
 
-**Tip**: To combine `:order` optional arguments with the standard filtering parameter, you must specify all the parameters as either a single Hash or (Ruby-2 style) multiple optional arguments with no main argument. Example:
+**Tip1**: To combine `:order` optional arguments with the standard filtering parameter, you must specify all the parameters as either a single Hash or (Ruby-2 style) multiple optional arguments with no main argument. Example:
 
 ``` ruby
   UserGrid.new(order: :group, **(params.fetch(:users_grid, {}).permit!)).assets
+```
+
+**Tip2**: `:order` optional parameter does not accept complicated ordering with a direct SQL statement. If you want to display a datagrid table in a complicated order with a SQL-string when no other sorting options are specified (such as, in fresh viewing of the page), here is an example of accomplishing it in a Controller (tested in Rails-7.0). Here, the condition is: in fresh viewing only, (1) the pinned record with a specific ID should come first like a Twitter timeline, (2) the newest should follow in the order of `:created_at`, (3) these order conditions are disabled in any subsequent (user-specified) ordering.
+
+```ruby
+  # method index or something in users_controller.rb
+  grid_params = params.fetch(:users_grid, {}).permit!
+  @grid = UsersGrid.new(grid_params) do |scope|
+    if grid_params[:order].blank?  # Only when no other orderings are specified
+      sql = "CASE users.id WHEN #{YourPinnedId} THEN 0 ELSE 1 END, created_at DESC"
+      scope = scope.order(Arel.sql(sql))
+    end
+    scope.page(params[:page])
+  end
 ```
 
 ## Default column options
