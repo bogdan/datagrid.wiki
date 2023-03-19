@@ -178,7 +178,23 @@ grid.columns # => Array of columns
 grid.row_for(model) # => Array of column values for given object
 grid.scope # => Scope defined in grid
 grid.hash_for(model) # => Hash with column names as keys and column values for given model as values
+grid.header # => Array of header labels
 ```
+
+Here is an example of custom layout:
+
+``` haml
+%ol
+  - @grid.assets.each do |asset|
+    %li
+      %ul
+        - @grid.columns.each do |column|
+          %li
+            = column.header
+            &mdash;
+            = datagrid_value(@grid, column, asset)}
+```
+
 
 More info here: http://rubydoc.info/gems/datagrid/Datagrid/Columns/InstanceMethods
 
@@ -189,6 +205,7 @@ datagrid_header(grid) # Renders HTML table header for given grid instance using 
 datagrid_order_for(grid, column_name) # Renders ordering controls for the given column name.
 datagrid_row(grid, asset) # Provides access to datagrid columns data.
 datagrid_rows(grid, assets) # Renders HTML table rows using given grid definition using columns defined in it.
+datagrid_value(grid, column, asset) # Returns an HTML value for given asset and column within the grid
 ```
 
 More info here: http://rubydoc.info/gems/datagrid/Datagrid/Helper
