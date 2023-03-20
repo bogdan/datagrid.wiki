@@ -185,8 +185,9 @@ Here is an example of custom layout:
 
 ``` haml
 %ol
-  - @grid.assets.each do |asset|
+  - @grid.assets.each.with_index do |asset, index|
     %li
+      == Item #{index+1}:
       %ul
         - @grid.columns.each do |column|
           %li
