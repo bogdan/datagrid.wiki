@@ -18,7 +18,7 @@ You can set scope at instance level:
 
 ``` ruby
 grid = ProjectsGrid.new(grid_params) do |scope|
-  scope.where(:owner_id => current_user.id)
+  scope.where(owner_id: current_user.id)
 end
 
 grid.assets # => SELECT * FROM projects WHERE projects.owner_id = ? AND [other filtering conditions]
