@@ -17,7 +17,7 @@ If you need to build full featured custom GUI you should create your templates m
 Grids in most cases implement `index` of a Rails REST resources. It is the only one action you need to display grid:
 
 ``` ruby
-resources :models, :only => [:index]
+resources :models, only: [:index]
 ```
 
 In this case `GET` method should be always used in a form. And controller will look damn simple:
@@ -65,7 +65,7 @@ ModelsGrid.new(params[:models_grid].merge(current_user: current_user))
 Use datagrid built-in partial:
 
 ``` haml
-= datagrid_form_for @grid, :url => report_path, :other_form_for_option => value
+= datagrid_form_for @grid, url: report_path, other_form_for_option: value
 ```
 
 `datagrid_form_for` supports the same options as Rails `form_for` helper.
@@ -79,7 +79,7 @@ In addition Datagrid provides you magic helper to generate input/select for corr
 
 
 ``` haml
-- form_for UserGrid.new, :method => :get, :url => users_path do |f|
+- form_for UserGrid.new, method: :get, url: users_path do |f|
   %div
     = f.datagrid_label :name
     = f.datagrid_filter :name        # => <input name="grid[name]" type="text"/>
@@ -92,7 +92,7 @@ In addition Datagrid provides you magic helper to generate input/select for corr
 The easiest way to create a report form:
 
 ``` haml
-- form_for @report, :method => :get, :url => users_path do |f|
+- form_for @report, method: :get, url: users_path do |f|
   - @report.filters.each do |filter|
     %div
       = f.datagrid_label filter
