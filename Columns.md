@@ -11,10 +11,10 @@ Example:
     end
 
     column(:name)
-    column(:group, :order => "groups.name") do
+    column(:group, order: "groups.name") do
       self.group.name
     end
-    column(:active, :header => "Activated") do |user|
+    column(:active, header: "Activated") do |user|
       !user.disabled
     end
 
@@ -81,10 +81,10 @@ class MerchantsGrid
  scope { Merchant }
   
   # Dummy filter is not automatically applied to scope
-  filter(:period, :date, :range => true, :dummy => true)
+  filter(:period, :date, range: true, dummy: true)
 
   column(:number_of_purchases) do |merchant, grid|
-    merchant.purchases.where(:created_at => grid.period).count
+    merchant.purchases.where(created_at: grid.period).count
   end
 end
 ```
@@ -134,15 +134,15 @@ While in CSV (or any other non-HTML representation) it won't be wrapped with `<s
 You can specify if given column should only appear in html view (via the :html option) :
 
 ``` ruby
-column(:completed, :html => true) do |asset| 
+column(:completed, html: true) do |asset| 
   asset.completed? ? image_tag("green.gif") : image_tag("red.gif")
 end
 # or do it in partial
-column(:actions, :html => true) do |asset|
-  render :partial => "admin/assets/actions", :object => asset
+column(:actions, html: true) do |asset|
+  render partial: "admin/assets/actions", object: asset
 end
 # if you want to hide a column only from html view and have it only in csv export.
-column(:id, :html => false)
+column(:id, html: false)
 ```
 
 ### Column Value cache (>= 1.3.0)
@@ -172,22 +172,22 @@ Default: report column name if there is database column with this name. Passing 
 
 ``` ruby
 # Basic use case
-column(:group_name, :order => "groups.name") { self.group.name }
+column(:group_name, order: "groups.name") { self.group.name }
 
 # Advanced use case
 column(
   :priority, 
   # suppose that models with null priority will be always on bottom
-  :order => "priority is not null desc, priority", 
-  :order_desc => "prioritty is not null desc, priority desc"
+  order: "priority is not null desc, priority", 
+  order_desc: "priority is not null desc, priority desc"
 ) 
 # Disable order
-column(:title, :order => false)
+column(:title, order: false)
 
 # Order by joined table
 # Allows to join specified table only when order is enabled
 # for performance
-column(:profile_updated_at, :order => proc { |scope|
+column(:profile_updated_at, order: proc { |scope|
   scope.joins(:profile).order("profiles.updated_at")
 }) do |model|
   model.profile.updated_at.to_date
@@ -208,7 +208,7 @@ In order to specify order, the following attributes are used for <tt>Datagrid</t
 * <tt>:descending</tt> - if true descending suffix is added to specified order. Default: false.
 
 ``` ruby
-  UserGrid.new(:order => :group, :descending => true).assets # => assets ordered by :group column descending
+  UserGrid.new(order: :group, descending: true).assets # => assets ordered by :group column descending
 ```
 
 **Tip1**: To combine `:order` optional arguments with the standard filtering parameter, you must specify all the parameters as either a single Hash or (Ruby-2 style) multiple optional arguments with no main argument. Example:
@@ -238,9 +238,9 @@ They still can be overwritten at column level.
 
 ``` ruby
 # Disable default order                           
-self.default_column_options = { :order => false } 
+self.default_column_options = { order: false } 
 # Makes entire report HTML                        
-self.default_column_options = { :html => true }   
+self.default_column_options = { html: true }   
 ```
 
 ## Columns visibility
@@ -273,12 +273,12 @@ Example:
 class Grid
   include Datagrid
   scope { User }
-  column(:id, :mandatory => true)
-  column(:name, :mandatory => true)
+  column(:id, mandatory: true)
+  column(:name, mandatory: true)
   column(:category)
   [:posts, :comments].each do |association|
     column(:"number_of_#{association}") do |model|
-      model.send(association).count
+      model.public_send(association).count
     end
   end
 end
@@ -313,14 +313,14 @@ g.data
 Complex relationship between column display and selected filters:
 
 ``` ruby
-column(:name, :if => :show_name?)
+column(:name, if: :show_name?)
 #equivalent:
-column(:name, :unless => proc {|grid| !grid.show_name? })
+column(:name, unless: proc {|grid| !grid.show_name? })
 # More realistic
 filter(:category) do |value|
   where("category like '%#{value}%'")
 end
-column(:exactly_match_category, :if => proc {|grid| grid.category.present?}) do |model, grid|
+column(:exactly_match_category, if: proc {|grid| grid.category.present?}) do |model, grid|
   model.category == grid.category
 end
 ```
@@ -373,7 +373,7 @@ Use `column_names_filter` to reach that behavior.
 `column_names_filter` accepts same options as `:enum` filter.
 
 ``` ruby
-column_names_filter(:header => "Column", :checkboxes => true)
+column_names_filter(header: "Column", checkboxes: true)
 ```
 
 
@@ -383,7 +383,7 @@ In this case column names `select` will only contain counter columns. `id name c
 You can manually specify which columns should be selectable by end user:
 
 ``` ruby
-column_names_filter(:select => [:metric_one, :metric_two, :metric_three])
+column_names_filter(select: [:metric_one, :metric_two, :metric_three])
 ```
 
 In this way you can hide columns from end user.
@@ -393,7 +393,7 @@ In this way you can hide columns from end user.
 Column header can be specified with <tt>:header</tt> option:
 
 ``` ruby
-column(:active, :header => "Activated")
+column(:active, header: "Activated")
 ```
 
 By default it is generated from column name.
@@ -402,14 +402,14 @@ Also you can use localization file if you have multilanguage application.
 Example: In order to localize column <tt>:name</tt> in <tt>SimpleReport</tt> 
 use the key <tt>datagrid.simple_report.columns.name</tt>
 
-**Tip**: For internationalization (i18n), it is safer to give a callable object (typically `Proc`) to the `:header` optional argument like: `:header => Proc.new{I18n.t("activated")}`. Otherwise, the caching mechanism may mess it up. See also [Localization for Filters](https://github.com/bogdan/datagrid/wiki/Filters#user-content-localization).
+**Tip**: For internationalization (i18n), it is safer to give a callable object (typically `Proc`) to the `:header` optional argument like: `header: Proc.new{I18n.t("activated")}`. Otherwise, the caching mechanism may mess it up. See also [Localization for Filters](https://github.com/bogdan/datagrid/wiki/Filters#user-content-localization).
 
 ## Styling
 
 `column` accepts a `class` optional argument, taking either String or an Array of Strings. It is added to the HTML `class` attribute of *both* `<th>` and (every) `<td>` of the generated table.
 
 ``` ruby
-column(:active, :class => ["my-css1", "my-css2"])
+column(:active, class: ["my-css1", "my-css2"])
 ```
 
 generates an HTML like
