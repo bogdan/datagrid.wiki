@@ -25,7 +25,7 @@ Each filter becomes grid attribute.
 In order to create grid that display all users with name 'John' that have more than zero posts:
 
 ``` ruby
-  grid = UserGrid.new(:posts_count => 1, :name => "John")
+  grid = UserGrid.new(posts_count: 1, name: "John")
   grid.assets # SELECT * FROM users WHERE users.posts_count > 1 AND name = 'John'
 ```
 
@@ -40,7 +40,7 @@ Optionally you can pass a scope as second argument and datagrid object as third 
 
 ``` ruby
 # this is the default
-filter(:name, :string) # { |value| where(:name => value) }
+filter(:name, :string) # { |value| where(name: value) }
 # alternative default when filter has same name as search scope
 filter(:limit, :integer) # { |value| limit(value) } 
 # easy use case:
@@ -48,7 +48,7 @@ filter(:name, :string) { |value| where("name ilike ?", "%#{value}%") }
 # use case without `instance_eval`
 filter(:name, :string) { |value, scope| scope.where("name ilike ?", "%#{value}%") }
 # very advanced use case
-filter(:predicate, :enum, :select => ["like", "ilike"], :dummy => true)
+filter(:predicate, :enum, select: ["like", "ilike"], dummy: true)
 filter(:name, :string) do |value, scope, grid| 
   scope.where("name #{grid.predicate} ?", "%#{value}%") 
 end
@@ -86,7 +86,7 @@ You are able to customize a date format. See [[Configuration]] for more info.
 # Date range filter defaults to last month
 # Note that default date range is wrapped with proc to let datagrid recalculate it 
 # every time filter is rendered. 
-filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today]})
+filter(:created_at, :date, range: true, default: proc { [1.month.ago.to_date, Date.today]})
 ```
 
 ### Datetime 
@@ -100,7 +100,7 @@ You are able to customize a datetime format. See [[Configuration]] for more info
 # Time range filter defaults to last 24 hours
 # Note that default time range is wrapped with proc to let datagrid recalculate it 
 # every time filter is rendered. 
-filter(:created_at, :datetime, :range => true, :default => proc { [1.hour.ago, Time.now]})
+filter(:created_at, :datetime, range: true, default: proc { [1.hour.ago, Time.now]})
 ```
 
 ### Enumerable 
@@ -117,13 +117,13 @@ filter(:created_at, :datetime, :range => true, :default => proc { [1.hour.ago, T
 
 ``` ruby
 # Static select option
-filter(:user_type, :enum, :select => ['Admin', 'Customer', 'Manager'])
+filter(:user_type, :enum, select: ['Admin', 'Customer', 'Manager'])
 # Dynamic select option
-filter(:category_id, :enum, :select => proc { Category.all.map {|c| [c.name, c.id] }}, :multiple => true)
+filter(:category_id, :enum, select: proc { Category.all.map {|c| [c.name, c.id] }}, multiple: true)
 
 # Advanced cases
-filter(:genre, :enum, :select => ['Sci-fi', 'Fantasy'])
-filter(:author, :enum, :select => :available_authors)
+filter(:genre, :enum, select: ['Sci-fi', 'Fantasy'])
+filter(:author, :enum, select: :available_authors)
 
 def available_authors
   Author.writes_in_genre(genre).map {|a| [a.name, a.id]}
@@ -147,7 +147,7 @@ This filter is rarely used due to its restriction of something to be true or fal
 
 ``` ruby
 # Integer range filter defaults to more than one post.
-filter(:posts_count, :integer, :range => true, :default => [1, nil])
+filter(:posts_count, :integer, range: true, default: [1, nil])
 ```
 
 
@@ -179,7 +179,7 @@ Provides a builder for dynamic SQL condition, that allows to specify a field, co
 filter(:condition1, :dynamic)
 filter(:condition2, :dynamic)
 
-UsersGrid.new(:condition1 => [:name, "=~", "John"], :condition2 => [:posts_count, ">=", 1])
+UsersGrid.new(condition1: [:name, "=~", "John"], condition2: [:posts_count, ">=", 1])
 UsersGrid.assets # SELECT * FROM users WHERE name like '%John%' and posts_count >= 1
 ```
 
@@ -200,19 +200,19 @@ Options that could be passed to any filter type:
 * <tt>:header</tt> - human readable name of the filter. Default: generated from the filter name.
 
 ``` ruby
-filter(:id, :integer, :header => "Identifier")
+filter(:id, :integer, header: "Identifier")
 ```
 
 * <tt>:default</tt> - default value of the filter. Default: nil.
 
 ``` ruby
-filter(:created_at, :date, :range => true, :default => proc { [1.month.ago.to_date, Date.today] })
+filter(:created_at, :date, range: true, default: proc { [1.month.ago.to_date, Date.today] })
 ```
 
 * <tt>:multiple</tt> - if true multiple values can be assigned to this filter. By default multiple values are parsed from string using `,` separator. But you can specify a different separator as option value. Default: false.
 
 ``` ruby
-filter(:id, :integer, :multiple => true)
+filter(:id, :integer, multiple: true)
 
 Grid.new(:id => "1,2").assets # => select * from <table> where id in (1,2)
 ```
@@ -227,7 +227,7 @@ Grid.new(:id => "1,2").assets # => select * from <table> where id in (1,2)
 Filter label in the form can be specified with <tt>:header</tt> option.
 
 ```ruby
-filter(:created_at, :date, :header => "Creation date")
+filter(:created_at, :date, header: "Creation date")
 ```
 
 By default it is generated from filter name.
@@ -240,5 +240,5 @@ The other way is by use Proc or any callable object as value to `:header` parame
 Example: 
 
 ```ruby
-filter(:created_at, :date, :header => proc { I18n.t("creation_date") } )
+filter(:created_at, :date, header: proc { I18n.t("creation_date") } )
 ```
