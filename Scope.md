@@ -9,6 +9,11 @@ In most cases it is a model class with some default ORM scopes like `order` or `
 class ProjectsGrid
  include Datagrid
  scope { Project.includes(:category) }
+
+ def scope
+   # scope can also be specified on the instance level
+   # here we have access to all the filter values.
+ end
 end
 ```
 
